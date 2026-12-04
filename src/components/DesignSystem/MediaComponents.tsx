@@ -1,11 +1,13 @@
 import React from 'react'
+import Link from 'next/link'
 import { cn } from '@/utilities/ui'
 
-interface ProjectCardProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface ProjectCardProps extends React.HTMLAttributes<HTMLDivElement> {
   title: string
   category: string
   thumbnail?: string
   year?: number
+  href?: string
 }
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({
@@ -13,11 +15,12 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   category,
   thumbnail,
   year,
+  href,
   className,
   ...props
 }) => {
-  return (
-    <div className={cn('group cursor-pointer', className)} {...props}>
+  const content = (
+    <>
       <div className="relative overflow-hidden rounded-lg bg-background-secondary mb-4">
         {thumbnail ? (
           <img
@@ -34,13 +37,23 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
       </div>
       <div className="space-y-2">
         <div className="flex justify-between items-start gap-4">
-          <h3 className="font-heading text-lg text-text group-hover:text-accent transition-colors duration-normal">
+          <h3 className="font-heading text-lg text-foreground group-hover:text-[#B78A63] transition-colors duration-normal">
             {title}
           </h3>
-          {year && <span className="text-text-secondary text-sm font-label">{year}</span>}
+          {year != null && <span className="text-muted-foreground text-sm font-label">{year}</span>}
         </div>
-        <p className="text-text-secondary text-sm font-label uppercase tracking-wide">{category}</p>
+        <p className="text-muted-foreground text-sm font-label uppercase tracking-wide">{category}</p>
       </div>
+    </>
+  )
+
+  return (
+    <div className={cn('group', className)} {...props}>
+      {href ? (
+        <Link href={href} className="block rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B78A63]">
+          {content}
+        </Link>
+      ) : content}
     </div>
   )
 }
@@ -68,16 +81,16 @@ export const TimelineItem: React.FC<TimelineItemProps> = ({
     <div className={cn('relative pl-8 pb-8 border-l border-border', className)} {...props}>
       <div className="absolute left-[-7px] top-0 w-3 h-3 rounded-full bg-accent" />
       <div className="space-y-2">
-        <h3 className="font-heading text-lg text-text">{title}</h3>
-        <p className="font-label text-sm text-text-secondary">
+        <h3 className="font-heading text-lg text-foreground">{title}</h3>
+        <p className="font-label text-sm text-muted-foreground">
           {organisation}
-          {current && <span className="ml-2 text-accent">• Current</span>}
+          {current && <span className="ml-2">• Current</span>}
         </p>
-        <p className="font-label text-xs text-text-secondary">
+        <p className="font-label text-xs text-muted-foreground">
           {startDate}
           {endDate && ` – ${endDate}`}
         </p>
-        {description && <p className="font-body text-base text-text mt-2">{description}</p>}
+        {description && <p className="font-body text-base text-foreground mt-2">{description}</p>}
       </div>
     </div>
   )

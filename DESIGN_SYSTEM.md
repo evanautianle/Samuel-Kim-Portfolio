@@ -232,6 +232,45 @@ import { TextLink } from '@/components/DesignSystem'
 
 ### Media-Specific Components
 
+The project and media components take display-ready props rather than Payload documents.
+Resolve populated media relationships to their URLs and alt text before rendering; relationships
+may be IDs or null when they have not been populated. Only pass projects intended for public display.
+
+#### ProjectGrid and ProjectCategoryFilter
+
+`ProjectGrid` renders project previews and filters them by category on the client. Pass stable
+IDs and an optional detail-page `href` for each project. Set `showFilter={false}` to display all
+projects without the filter. `ProjectCategoryFilter` is also available as a controlled component
+for custom client-side layouts; its empty-string value means all categories.
+
+```tsx
+<ProjectGrid projects={[
+  { id: '1', title: 'Short Film', category: 'Fiction', href: '/projects/short-film' },
+]} />
+```
+
+#### VideoEmbed, PDFViewer and ImageGallery
+
+```tsx
+<VideoEmbed url="https://youtu.be/abcdefghijk" title="Short film trailer" />
+<PDFViewer url="/media/screenplay.pdf" title="Screenplay" />
+<ImageGallery images={[{ src: '/media/still.jpg', alt: 'Crew on set', caption: 'Production' }]} />
+```
+
+Videos accept YouTube watch, short, embed, live and share URLs; invalid URLs display a fallback.
+The PDF viewer includes a link for browsers that cannot display PDFs inline. Gallery captions are
+optional; provide meaningful alt text for each image.
+
+#### SocialLinks and ContactCTA
+
+```tsx
+<SocialLinks links={[{ platform: 'Instagram', url: 'https://instagram.com/example' }]} />
+<ContactCTA href="/contact" title="Let's collaborate" />
+```
+
+Social links accept absolute HTTP(S) URLs and open in a new tab. Provide the destination to
+`ContactCTA`; it does not create a contact page or submit a form.
+
 #### ProjectCard
 Displays a project with thumbnail, title, and metadata.
 
