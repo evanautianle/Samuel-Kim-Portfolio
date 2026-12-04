@@ -86,7 +86,17 @@
   }
 }
 
+/* Film Portfolio Design System */
 :root {
+  /* Core film portfolio colors */
+  --color-background: #101010;
+  --color-background-secondary: #1B1B1B;
+  --color-text: #F5F3EF;
+  --color-text-secondary: #A5A5A5;
+  --color-accent: #B78A63;
+  --color-border: #303030;
+
+  /* Legacy color variables for compatibility */
   --background: oklch(100% 0 0deg);
   --foreground: oklch(14.5% 0 0deg);
   --card: oklch(96.5% 0.005 265deg);
@@ -126,6 +136,14 @@
 }
 
 [data-theme='dark'] {
+  /* Film portfolio dark mode colors */
+  --color-background: #101010;
+  --color-background-secondary: #1B1B1B;
+  --color-text: #F5F3EF;
+  --color-text-secondary: #A5A5A5;
+  --color-accent: #B78A63;
+  --color-border: #303030;
+
   --background: oklch(14.5% 0 0deg);
   --foreground: oklch(98.5% 0 0deg);
   --card: oklch(17% 0 0deg);
