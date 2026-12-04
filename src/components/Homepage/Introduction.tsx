@@ -1,6 +1,7 @@
 import RichText from '@/components/RichText'
 import { Container } from '@/components/DesignSystem/Layout'
 import type { SiteSetting } from '@/payload-types'
+import { CreativeInterests } from './CreativeInterests'
 
 interface IntroductionProps {
   settings: SiteSetting | null
@@ -37,6 +38,9 @@ export function Introduction({ settings }: IntroductionProps) {
           </div>
         </div>
       </Container>
+      {settings?.creativeInterests?.some(({ interest }) => interest?.trim()) && (
+        <CreativeInterests settings={settings} />
+      )}
     </section>
   )
 }

@@ -170,6 +170,10 @@ export interface Project {
   title: string;
   slug: string;
   category: string;
+  /**
+   * Choose where this project belongs on the homepage. A project can appear in more than one section.
+   */
+  portfolioSections?: ('short-films' | 'writing' | 'stills')[] | null;
   synopsis?: string | null;
   description?: {
     root: {
@@ -1270,6 +1274,7 @@ export interface ProjectsSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
   category?: T;
+  portfolioSections?: T;
   synopsis?: T;
   description?: T;
   thumbnail?: T;

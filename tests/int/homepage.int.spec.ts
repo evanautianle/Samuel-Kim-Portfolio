@@ -1,5 +1,5 @@
 import React from 'react'
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 const { find } = vi.hoisted(() => ({ find: vi.fn() }))
@@ -50,17 +50,24 @@ describe('homepage content', () => {
     }
     find.mockImplementation(async ({ collection }) => ({
       docs: collection === 'site-settings' ? [settings] : collection === 'projects'
-        ? [{ id: '1', title: 'Featured film', category: 'Fiction', year: 2025 }]
+        ? [
+            { id: '1', title: 'Featured film', category: 'Fiction', year: 2025, portfolioSections: ['short-films', 'writing'] },
+            { id: '2', title: 'Photographs', category: 'Photography', portfolioSections: ['stills'] },
+            { id: '3', title: 'Older work', category: 'Other' },
+          ]
         : [{ id: '1', title: 'Editor', organisation: 'Studio', startDate: '2025-01-01' }],
     }))
     const first = render(await HomePage())
-    for (const id of ['home', 'introduction', 'work', 'interests', 'experience', 'contact']) {
+    for (const id of ['home', 'introduction', 'short-films', 'writing', 'stills', 'experience', 'contact']) {
       expect(first.container.querySelector(`section#${id}`)).toBeTruthy()
     }
     expect(screen.getByRole('heading', { name: 'Filmmaker Name' })).toBeTruthy()
     expect(screen.getByText('First introduction')).toBeTruthy()
     expect(screen.getByText('Documentary')).toBeTruthy()
-    expect(screen.getByText('Featured film')).toBeTruthy()
+    expect(within(screen.getByRole('region', { name: 'Short Films' })).getByText('Featured film')).toBeTruthy()
+    expect(within(screen.getByRole('region', { name: 'Writing' })).getByText('Featured film')).toBeTruthy()
+    expect(within(screen.getByRole('region', { name: 'Stills' })).getByText('Photographs')).toBeTruthy()
+    expect(within(screen.getByRole('region', { name: 'More Work' })).getByText('Older work')).toBeTruthy()
     expect(screen.getByText('Editor')).toBeTruthy()
     expect(screen.getByRole('link', { name: 'Send an email' }).getAttribute('href')).toBe('mailto:film@example.com')
     expect(first.container.querySelector('img[src="/media/hero.jpg"]')).toBeTruthy()

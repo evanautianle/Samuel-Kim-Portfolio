@@ -14,8 +14,9 @@ export const HeaderNav: React.FC<{ data: HeaderType }> = ({ data }) => {
     <nav aria-label="Main navigation" className="flex w-full items-center gap-x-5 overflow-x-auto whitespace-nowrap pb-1 font-label text-sm text-[#F5F3EF] lg:w-auto">
       <Link href="/#home" className="hover:text-[#D0A47E]">Home</Link>
       <Link href="/#introduction" className="hover:text-[#D0A47E]">Introduction</Link>
-      <Link href="/#work" className="hover:text-[#D0A47E]">Work</Link>
-      <Link href="/#interests" className="hover:text-[#D0A47E]">Interests</Link>
+      <Link href="/#short-films" className="hover:text-[#D0A47E]">Short Films</Link>
+      <Link href="/#writing" className="hover:text-[#D0A47E]">Writing</Link>
+      <Link href="/#stills" className="hover:text-[#D0A47E]">Stills</Link>
       <Link href="/#experience" className="hover:text-[#D0A47E]">Experience</Link>
       <Link href="/#contact" className="hover:text-[#D0A47E]">Contact</Link>
       {navItems.map(({ link }, i) => {

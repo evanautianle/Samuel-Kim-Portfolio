@@ -30,6 +30,20 @@ export const Projects: CollectionConfig = {
       required: true,
     },
     {
+      name: 'portfolioSections',
+      type: 'select',
+      hasMany: true,
+      label: 'Portfolio Sections',
+      admin: {
+        description: 'Choose where this project belongs on the homepage. A project can appear in more than one section.',
+      },
+      options: [
+        { label: 'Short Films', value: 'short-films' },
+        { label: 'Writing', value: 'writing' },
+        { label: 'Stills', value: 'stills' },
+      ],
+    },
+    {
       name: 'synopsis',
       type: 'textarea',
     },

@@ -51,7 +51,7 @@ That's it! Changes made in `./src` will be reflected in your app. Follow the on-
 The homepage reads its content directly from Payload on each request. In the admin:
 
 - Create a **Site Settings** entry for the name, professional title, hero image, homepage introduction, creative interests, and contact email. Use an image for the hero. If multiple settings entries exist, the most recently updated one is used.
-- Mark projects **Featured** and **Published** to include them in the featured work section. Up to six are shown, ordered by year.
+- In **Projects**, choose one or more **Portfolio Sections** (Short Films, Writing, Stills), then mark each project **Featured** and **Published**. Up to six are shown per section, ordered by year. Featured projects without a section appear under **More Work** until categorized.
 - Add timeline entries with start dates. The three most recent start dates are shown in the experience preview.
 
 The homepage displays placeholders until content is entered. It replaces the template's CMS `home` page; other CMS pages continue to use the page builder. Project previews are not linked to detail pages yet.
