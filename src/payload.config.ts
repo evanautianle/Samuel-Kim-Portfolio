@@ -1,7 +1,7 @@
 import { mongooseAdapter } from '@payloadcms/db-mongodb'
 import sharp from 'sharp'
 import path from 'path'
-import { buildConfig, PayloadRequest } from 'payload'
+import { buildConfig, type CollectionConfig, PayloadRequest } from 'payload'
 import { fileURLToPath } from 'url'
 
 import { Categories } from './collections/Categories'
@@ -23,16 +23,23 @@ import { getServerSideURL } from './utilities/getURL'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
+const withAdminGroup = (collections: CollectionConfig[], group: string): CollectionConfig[] =>
+  collections.map((collection) => ({
+    ...collection,
+    admin: { ...collection.admin, group, hideAPIURL: true },
+  }))
+
 export default buildConfig({
   admin: {
     components: {
-      // The `BeforeLogin` component renders a message that you see while logging into your admin panel.
-      // Feel free to delete this at any time. Simply remove the line below.
       beforeLogin: ['@/components/BeforeLogin'],
-      // The `BeforeDashboard` component renders the 'welcome' block that you see after logging into your admin panel.
-      // Feel free to delete this at any time. Simply remove the line below.
       beforeDashboard: ['@/components/BeforeDashboard'],
+      graphics: {
+        Logo: '@/components/PortfolioBrand#PortfolioLogo',
+        Icon: '@/components/PortfolioBrand#PortfolioIcon',
+      },
     },
+    meta: { titleSuffix: ' | Portfolio Admin' },
     importMap: {
       baseDir: path.resolve(dirname),
     },
@@ -65,9 +72,16 @@ export default buildConfig({
   db: mongooseAdapter({
     url: process.env.DATABASE_URL || '',
   }),
-  collections: [Pages, Posts, Media, Categories, Users, Projects, Timeline, Awards, SiteSettings, ContactSubmissions],
+  collections: [
+    ...withAdminGroup([Projects, Timeline, Awards, Media, SiteSettings, ContactSubmissions], 'Portfolio'),
+    ...withAdminGroup([Pages, Posts, Categories], 'Website'),
+    ...withAdminGroup([Users], 'Advanced'),
+  ],
   cors: [getServerSideURL()].filter(Boolean),
-  globals: [Header, Footer],
+  globals: [
+    { ...Header, admin: { ...Header.admin, group: 'Website' } },
+    { ...Footer, admin: { ...Footer.admin, group: 'Website' } },
+  ],
   plugins,
   secret: process.env.PAYLOAD_SECRET,
   sharp,

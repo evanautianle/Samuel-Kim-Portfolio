@@ -58,6 +58,8 @@ The homepage displays placeholders until content is entered. It replaces the tem
 
 The sticky header links to each homepage section. Additional header and footer links can be managed in the **Header** and **Footer** globals. The site name, professional title, contact email, and social links in the header and footer come from **Site Settings**.
 
+In the admin dashboard, everyday content is grouped under **Portfolio**. Pages, posts, and navigation settings are under **Website**; users and template tools are under **Advanced**. The generated search index is hidden from the menu, but its admin route remains available.
+
 ## How it works
 
 The Payload config is tailored specifically to the needs of most websites. It is pre-configured in the following ways:

@@ -1,69 +1,18 @@
-import { Banner } from '@payloadcms/ui/elements/Banner'
 import React from 'react'
-
-import { SeedButton } from './SeedButton'
 import './index.scss'
 
-const baseClass = 'before-dashboard'
-
-const BeforeDashboard: React.FC = () => {
-  return (
-    <div className={baseClass}>
-      <Banner className={`${baseClass}__banner`} type="success">
-        <h4>Welcome to your dashboard!</h4>
-      </Banner>
-      Here&apos;s what to do next:
-      <ul className={`${baseClass}__instructions`}>
-        <li>
-          <SeedButton />
-          {' with a few pages, posts, and projects to jump-start your new site, then '}
-          <a href="/" target="_blank">
-            visit your website
-          </a>
-          {' to see the results.'}
-        </li>
-        <li>
-          {'Modify your '}
-          <a
-            href="https://payloadcms.com/docs/configuration/collections"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            collections
-          </a>
-          {' and add more '}
-          <a
-            href="https://payloadcms.com/docs/fields/overview"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            fields
-          </a>
-          {' as needed. If you are new to Payload, we also recommend you check out the '}
-          <a
-            href="https://payloadcms.com/docs/getting-started/what-is-payload"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            Getting Started
-          </a>
-          {' docs.'}
-        </li>
-        <li>
-          Commit and push your changes to the repository to trigger a redeployment of your project.
-        </li>
-      </ul>
-      {'Pro Tip: This block is a '}
-      <a
-        href="https://payloadcms.com/docs/custom-components/overview"
-        rel="noopener noreferrer"
-        target="_blank"
-      >
-        custom component
-      </a>
-      , you can remove it at any time by updating your <strong>payload.config</strong>.
-    </div>
-  )
-}
+const BeforeDashboard: React.FC = () => (
+  <div className="before-dashboard">
+    <h2>Manage your portfolio</h2>
+    <p>Choose a collection below to update your website.</p>
+    <ul className="before-dashboard__instructions">
+      <li><a href="/admin/collections/site-settings">Site Settings</a>: update your introduction, images, interests, and contact details.</li>
+      <li><a href="/admin/collections/projects">Projects</a>: add your work and mark published projects as featured to show them on the homepage.</li>
+      <li><a href="/admin/collections/timeline">Timeline</a>: update your experience and education.</li>
+      <li><a href="/admin/collections/media">Media</a>: manage images and documents.</li>
+    </ul>
+    <a href="/" target="_blank" rel="noopener noreferrer">View website</a>
+  </div>
+)
 
 export default BeforeDashboard
