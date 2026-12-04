@@ -2,7 +2,9 @@ import type { CollectionConfig } from 'payload'
 
 export const Timeline: CollectionConfig = {
   slug: 'timeline',
+  labels: { singular: 'Experience', plural: 'Experience' },
   admin: {
+    description: 'Add work, education, and other experience to your timeline.',
     useAsTitle: 'title',
     defaultColumns: ['title', 'organisation', 'type', 'startDate', 'currentPosition'],
   },

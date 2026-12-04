@@ -1,9 +1,18 @@
 import { Container } from '@/components/DesignSystem/Layout'
 import { ProjectCard } from '@/components/DesignSystem/MediaComponents'
-import type { Project } from '@/payload-types'
+import type { Media } from '@/payload-types'
+
+export interface FeaturedProject {
+  id: string
+  title: string
+  category?: string | null
+  thumbnail?: string | Media | null
+  year?: number | null
+  synopsis?: string | null
+}
 
 interface FeaturedProjectsProps {
-  projects: Project[]
+  projects: FeaturedProject[]
   id: string
   title: string
   description: string

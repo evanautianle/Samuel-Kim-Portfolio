@@ -50,15 +50,17 @@ That's it! Changes made in `./src` will be reflected in your app. Follow the on-
 
 The homepage reads its content directly from Payload on each request. In the admin:
 
-- Create a **Site Settings** entry for the name, professional title, hero image, homepage introduction, creative interests, and contact email. Use an image for the hero. If multiple settings entries exist, the most recently updated one is used.
-- In **Projects**, choose one or more **Portfolio Sections** (Short Films, Writing, Stills), then mark each project **Featured** and **Published**. Up to six are shown per section, ordered by year. Featured projects without a section appear under **More Work** until categorized.
-- Add timeline entries with start dates. The three most recent start dates are shown in the experience preview.
+- Create a **Home & Introduction** entry for the name, professional title, hero image, introduction, creative interests, and contact email. Use an image for the hero. If multiple entries exist, the most recently updated one is used.
+- Add work to **Short Films**, **Writing**, or **Stills**. Select **Published** and **Show on homepage** to display it. Up to six items are shown per section, ordered by year. To show work in multiple sections, add it to each relevant collection.
+- Add **Experience** entries with start dates. The three most recent start dates are shown in the experience preview.
+
+Existing projects remain under **Advanced > Legacy Projects**, and existing award links continue to refer to them. Featured, published legacy projects still appear in their assigned homepage sections; unassigned ones appear under **More Work**. They are not automatically copied into the new collections. If you recreate a legacy project in a new collection, uncheck its legacy **Featured** setting to avoid displaying it twice.
 
 The homepage displays placeholders until content is entered. It replaces the template's CMS `home` page; other CMS pages continue to use the page builder. Project previews are not linked to detail pages yet.
 
 The sticky header links to each homepage section. Additional header and footer links can be managed in the **Header** and **Footer** globals. The site name, professional title, contact email, and social links in the header and footer come from **Site Settings**.
 
-In the admin dashboard, everyday content is grouped under **Portfolio**. Pages, posts, and navigation settings are under **Website**; users and template tools are under **Advanced**. The generated search index is hidden from the menu, but its admin route remains available.
+In the admin dashboard, everyday content is grouped under **Portfolio**. Pages, posts, and navigation settings are under **Website**; legacy projects, users, and template tools are under **Advanced**. The generated search index is hidden from the menu, but its admin route remains available.
 
 ## How it works
 

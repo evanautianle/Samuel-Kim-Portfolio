@@ -67,15 +67,18 @@ export interface Config {
   };
   blocks: {};
   collections: {
-    projects: Project;
+    'site-settings': SiteSetting;
+    'short-films': ShortFilm;
+    writing: Writing;
+    stills: Still;
     timeline: Timeline;
     awards: Award;
     media: Media;
-    'site-settings': SiteSetting;
     'contact-submissions': ContactSubmission;
     pages: Page;
     posts: Post;
     categories: Category;
+    projects: Project;
     users: User;
     redirects: Redirect;
     forms: Form;
@@ -94,15 +97,18 @@ export interface Config {
     };
   };
   collectionsSelect: {
-    projects: ProjectsSelect<false> | ProjectsSelect<true>;
+    'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    'short-films': ShortFilmsSelect<false> | ShortFilmsSelect<true>;
+    writing: WritingSelect<false> | WritingSelect<true>;
+    stills: StillsSelect<false> | StillsSelect<true>;
     timeline: TimelineSelect<false> | TimelineSelect<true>;
     awards: AwardsSelect<false> | AwardsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
-    'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     'contact-submissions': ContactSubmissionsSelect<false> | ContactSubmissionsSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
+    projects: ProjectsSelect<false> | ProjectsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     forms: FormsSelect<false> | FormsSelect<true>;
@@ -162,20 +168,16 @@ export interface UserAuthOperations {
   };
 }
 /**
+ * Edit the homepage, biography, images, contact information, and social links. The most recently updated entry is used.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "projects".
+ * via the `definition` "site-settings".
  */
-export interface Project {
+export interface SiteSetting {
   id: string;
-  title: string;
-  slug: string;
-  category: string;
-  /**
-   * Choose where this project belongs on the homepage. A project can appear in more than one section.
-   */
-  portfolioSections?: ('short-films' | 'writing' | 'stills')[] | null;
-  synopsis?: string | null;
-  description?: {
+  fullName: string;
+  professionalTitle: string;
+  biography?: {
     root: {
       type: string;
       children: {
@@ -190,27 +192,38 @@ export interface Project {
     };
     [k: string]: unknown;
   } | null;
-  thumbnail?: (string | null) | Media;
-  youtubeUrl?: string | null;
-  year?: number | null;
-  runtime?: number | null;
-  roles?:
+  profileImage?: (string | null) | Media;
+  heroImage?: (string | null) | Media;
+  email: string;
+  socialLinks?:
     | {
-        role?: string | null;
+        platform?: ('twitter' | 'linkedin' | 'github' | 'instagram' | 'facebook' | 'website' | 'other') | null;
+        url?: string | null;
         id?: string | null;
       }[]
     | null;
-  credits?: string | null;
-  screenplayPdf?: (string | null) | Media;
-  gallery?:
+  cvPdf?: (string | null) | Media;
+  homepageIntroduction?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  creativeInterests?:
     | {
-        image?: (string | null) | Media;
-        caption?: string | null;
+        interest: string;
         id?: string | null;
       }[]
     | null;
-  featured?: boolean | null;
-  published?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -334,6 +347,141 @@ export interface FolderInterface {
   createdAt: string;
 }
 /**
+ * Add films, trailers, credits, and production photographs.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "short-films".
+ */
+export interface ShortFilm {
+  id: string;
+  title: string;
+  category?: string | null;
+  synopsis?: string | null;
+  description?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  thumbnail?: (string | null) | Media;
+  year?: number | null;
+  youtubeUrl?: string | null;
+  runtime?: number | null;
+  roles?:
+    | {
+        role: string;
+        id?: string | null;
+      }[]
+    | null;
+  credits?: string | null;
+  screenplayPdf?: (string | null) | Media;
+  gallery?:
+    | {
+        image: string | Media;
+        caption?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Select this and Published to display the item on the homepage.
+   */
+  featured?: boolean | null;
+  published?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Add screenplays, scripts, and other writing.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "writing".
+ */
+export interface Writing {
+  id: string;
+  title: string;
+  category?: string | null;
+  synopsis?: string | null;
+  description?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  thumbnail?: (string | null) | Media;
+  year?: number | null;
+  screenplayPdf?: (string | null) | Media;
+  /**
+   * Select this and Published to display the item on the homepage.
+   */
+  featured?: boolean | null;
+  published?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Add photography, design, and other visual work.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "stills".
+ */
+export interface Still {
+  id: string;
+  title: string;
+  category?: string | null;
+  synopsis?: string | null;
+  description?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  thumbnail?: (string | null) | Media;
+  year?: number | null;
+  gallery?:
+    | {
+        image: string | Media;
+        caption?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Select this and Published to display the item on the homepage.
+   */
+  featured?: boolean | null;
+  published?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Add work, education, and other experience to your timeline.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "timeline".
  */
@@ -379,6 +527,19 @@ export interface Award {
   festival: string;
   year: number;
   projectRelationship?: (string | null) | Project;
+  portfolioWork?:
+    | ({
+        relationTo: 'short-films';
+        value: string | ShortFilm;
+      } | null)
+    | ({
+        relationTo: 'writing';
+        value: string | Writing;
+      } | null)
+    | ({
+        relationTo: 'stills';
+        value: string | Still;
+      } | null);
   awardType: 'selection' | 'nomination' | 'winner' | 'achievement';
   description?: {
     root: {
@@ -399,14 +560,22 @@ export interface Award {
   createdAt: string;
 }
 /**
+ * Projects created before Short Films, Writing, and Stills were separated. Existing content remains available here.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "site-settings".
+ * via the `definition` "projects".
  */
-export interface SiteSetting {
+export interface Project {
   id: string;
-  fullName: string;
-  professionalTitle: string;
-  biography?: {
+  title: string;
+  slug: string;
+  category: string;
+  /**
+   * Choose where this project belongs on the homepage. A project can appear in more than one section.
+   */
+  portfolioSections?: ('short-films' | 'writing' | 'stills')[] | null;
+  synopsis?: string | null;
+  description?: {
     root: {
       type: string;
       children: {
@@ -421,38 +590,27 @@ export interface SiteSetting {
     };
     [k: string]: unknown;
   } | null;
-  profileImage?: (string | null) | Media;
-  heroImage?: (string | null) | Media;
-  email: string;
-  socialLinks?:
+  thumbnail?: (string | null) | Media;
+  youtubeUrl?: string | null;
+  year?: number | null;
+  runtime?: number | null;
+  roles?:
     | {
-        platform?: ('twitter' | 'linkedin' | 'github' | 'instagram' | 'facebook' | 'website' | 'other') | null;
-        url?: string | null;
+        role?: string | null;
         id?: string | null;
       }[]
     | null;
-  cvPdf?: (string | null) | Media;
-  homepageIntroduction?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  creativeInterests?:
+  credits?: string | null;
+  screenplayPdf?: (string | null) | Media;
+  gallery?:
     | {
-        interest: string;
+        image?: (string | null) | Media;
+        caption?: string | null;
         id?: string | null;
       }[]
     | null;
+  featured?: boolean | null;
+  published?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1165,8 +1323,20 @@ export interface PayloadLockedDocument {
   id: string;
   document?:
     | ({
-        relationTo: 'projects';
-        value: string | Project;
+        relationTo: 'site-settings';
+        value: string | SiteSetting;
+      } | null)
+    | ({
+        relationTo: 'short-films';
+        value: string | ShortFilm;
+      } | null)
+    | ({
+        relationTo: 'writing';
+        value: string | Writing;
+      } | null)
+    | ({
+        relationTo: 'stills';
+        value: string | Still;
       } | null)
     | ({
         relationTo: 'timeline';
@@ -1179,10 +1349,6 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'media';
         value: string | Media;
-      } | null)
-    | ({
-        relationTo: 'site-settings';
-        value: string | SiteSetting;
       } | null)
     | ({
         relationTo: 'contact-submissions';
@@ -1199,6 +1365,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'categories';
         value: string | Category;
+      } | null)
+    | ({
+        relationTo: 'projects';
+        value: string | Project;
       } | null)
     | ({
         relationTo: 'users';
@@ -1268,18 +1438,45 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "projects_select".
+ * via the `definition` "site-settings_select".
  */
-export interface ProjectsSelect<T extends boolean = true> {
+export interface SiteSettingsSelect<T extends boolean = true> {
+  fullName?: T;
+  professionalTitle?: T;
+  biography?: T;
+  profileImage?: T;
+  heroImage?: T;
+  email?: T;
+  socialLinks?:
+    | T
+    | {
+        platform?: T;
+        url?: T;
+        id?: T;
+      };
+  cvPdf?: T;
+  homepageIntroduction?: T;
+  creativeInterests?:
+    | T
+    | {
+        interest?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "short-films_select".
+ */
+export interface ShortFilmsSelect<T extends boolean = true> {
   title?: T;
-  slug?: T;
   category?: T;
-  portfolioSections?: T;
   synopsis?: T;
   description?: T;
   thumbnail?: T;
-  youtubeUrl?: T;
   year?: T;
+  youtubeUrl?: T;
   runtime?: T;
   roles?:
     | T
@@ -1289,6 +1486,46 @@ export interface ProjectsSelect<T extends boolean = true> {
       };
   credits?: T;
   screenplayPdf?: T;
+  gallery?:
+    | T
+    | {
+        image?: T;
+        caption?: T;
+        id?: T;
+      };
+  featured?: T;
+  published?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "writing_select".
+ */
+export interface WritingSelect<T extends boolean = true> {
+  title?: T;
+  category?: T;
+  synopsis?: T;
+  description?: T;
+  thumbnail?: T;
+  year?: T;
+  screenplayPdf?: T;
+  featured?: T;
+  published?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "stills_select".
+ */
+export interface StillsSelect<T extends boolean = true> {
+  title?: T;
+  category?: T;
+  synopsis?: T;
+  description?: T;
+  thumbnail?: T;
+  year?: T;
   gallery?:
     | T
     | {
@@ -1331,6 +1568,7 @@ export interface AwardsSelect<T extends boolean = true> {
   festival?: T;
   year?: T;
   projectRelationship?: T;
+  portfolioWork?: T;
   awardType?: T;
   description?: T;
   updatedAt?: T;
@@ -1429,35 +1667,6 @@ export interface MediaSelect<T extends boolean = true> {
               filename?: T;
             };
       };
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "site-settings_select".
- */
-export interface SiteSettingsSelect<T extends boolean = true> {
-  fullName?: T;
-  professionalTitle?: T;
-  biography?: T;
-  profileImage?: T;
-  heroImage?: T;
-  email?: T;
-  socialLinks?:
-    | T
-    | {
-        platform?: T;
-        url?: T;
-        id?: T;
-      };
-  cvPdf?: T;
-  homepageIntroduction?: T;
-  creativeInterests?:
-    | T
-    | {
-        interest?: T;
-        id?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1656,6 +1865,41 @@ export interface CategoriesSelect<T extends boolean = true> {
         label?: T;
         id?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "projects_select".
+ */
+export interface ProjectsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  category?: T;
+  portfolioSections?: T;
+  synopsis?: T;
+  description?: T;
+  thumbnail?: T;
+  youtubeUrl?: T;
+  year?: T;
+  runtime?: T;
+  roles?:
+    | T
+    | {
+        role?: T;
+        id?: T;
+      };
+  credits?: T;
+  screenplayPdf?: T;
+  gallery?:
+    | T
+    | {
+        image?: T;
+        caption?: T;
+        id?: T;
+      };
+  featured?: T;
+  published?: T;
   updatedAt?: T;
   createdAt?: T;
 }

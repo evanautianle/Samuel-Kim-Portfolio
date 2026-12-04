@@ -6,16 +6,21 @@ import {
   HomepageContact,
   Introduction,
 } from '@/components/Homepage'
+import type { FeaturedProject } from '@/components/Homepage/FeaturedProjects'
 import { getHomepageData } from '@/utilities/getHomepageData'
 
 export const dynamic = 'force-dynamic'
 
 export default async function HomePage() {
-  const { settings, projects, entries } = await getHomepageData()
+  const { settings, projects, shortFilms, writing, stills, entries } = await getHomepageData()
   const sections = ['short-films', 'writing', 'stills'] as const
   const unassigned = projects.filter((project) =>
     !sections.some((section) => project.portfolioSections?.includes(section)),
   )
+  const featured = (current: FeaturedProject[], section: (typeof sections)[number]) =>
+    [...current, ...projects.filter((project) => project.portfolioSections?.includes(section))]
+      .sort((a, b) => (b.year ?? 0) - (a.year ?? 0))
+      .slice(0, 6)
 
   return (
     <main data-theme="dark">
@@ -25,19 +30,19 @@ export default async function HomePage() {
         id="short-films"
         title="Short Films"
         description="Stories told through film."
-        projects={projects.filter((project) => project.portfolioSections?.includes('short-films')).slice(0, 6)}
+        projects={featured(shortFilms, 'short-films')}
       />
       <FeaturedProjects
         id="writing"
         title="Writing"
         description="Screenplays, scripts, and other writing."
-        projects={projects.filter((project) => project.portfolioSections?.includes('writing')).slice(0, 6)}
+        projects={featured(writing, 'writing')}
       />
       <FeaturedProjects
         id="stills"
         title="Stills"
         description="Photography, design, and visual work."
-        projects={projects.filter((project) => project.portfolioSections?.includes('stills')).slice(0, 6)}
+        projects={featured(stills, 'stills')}
       />
       {unassigned.length > 0 && (
         <FeaturedProjects

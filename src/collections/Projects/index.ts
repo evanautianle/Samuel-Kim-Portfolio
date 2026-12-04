@@ -2,7 +2,9 @@ import type { CollectionConfig } from 'payload'
 
 export const Projects: CollectionConfig = {
   slug: 'projects',
+  labels: { singular: 'Legacy Project', plural: 'Legacy Projects' },
   admin: {
+    description: 'Projects created before Short Films, Writing, and Stills were separated. Existing content remains available here.',
     useAsTitle: 'title',
     defaultColumns: ['title', 'category', 'year', 'featured'],
   },

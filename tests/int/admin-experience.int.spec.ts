@@ -3,6 +3,8 @@ import { cleanup, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import configPromise from '@/payload.config'
 import BeforeDashboard from '@/components/BeforeDashboard'
+import { Awards } from '@/collections/Awards'
+import { ShortFilms, Writing, Stills } from '@/collections/PortfolioWork'
 
 afterEach(cleanup)
 
@@ -10,7 +12,10 @@ describe('portfolio admin experience', () => {
   it('groups portfolio and template tools without removing their collections', async () => {
     const config = await configPromise
     const groups = Object.fromEntries(config.collections.map(({ slug, admin }) => [slug, admin.group]))
-    expect(groups.projects).toBe('Portfolio')
+    expect(groups.projects).toBe('Advanced')
+    expect(groups['short-films']).toBe('Portfolio')
+    expect(groups.writing).toBe('Portfolio')
+    expect(groups.stills).toBe('Portfolio')
     expect(groups['site-settings']).toBe('Portfolio')
     expect(groups['contact-submissions']).toBe('Portfolio')
     expect(groups.pages).toBe('Website')
@@ -27,8 +32,26 @@ describe('portfolio admin experience', () => {
 
   it('provides editing guidance instead of template setup instructions', () => {
     render(React.createElement(BeforeDashboard))
-    expect(screen.getByRole('link', { name: 'Site Settings' }).getAttribute('href')).toBe('/admin/collections/site-settings')
-    expect(screen.getByRole('link', { name: 'Projects' }).getAttribute('href')).toBe('/admin/collections/projects')
+    expect(screen.getByRole('link', { name: 'Home & Introduction' }).getAttribute('href')).toBe('/admin/collections/site-settings')
+    expect(screen.getByRole('link', { name: 'Short Films' }).getAttribute('href')).toBe('/admin/collections/short-films')
     expect(screen.queryByText(/seed/i)).toBeNull()
+  })
+
+  it('keeps award relationships to legacy projects and supports the new work collections', () => {
+    expect(Awards.fields).toEqual(expect.arrayContaining([
+      expect.objectContaining({ name: 'projectRelationship', relationTo: 'projects' }),
+      expect.objectContaining({ name: 'portfolioWork', relationTo: ['short-films', 'writing', 'stills'] }),
+    ]))
+  })
+
+  it('restricts public reads of each new collection to published work', () => {
+    for (const collection of [ShortFilms, Writing, Stills]) {
+      const read = collection.access?.read
+      expect(read).toBeDefined()
+      if (!read) throw new Error('Missing read access')
+      expect(read({ req: { user: null } } as Parameters<typeof read>[0])).toEqual({
+        published: { equals: true },
+      })
+    }
   })
 })

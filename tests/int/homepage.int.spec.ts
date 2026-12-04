@@ -23,9 +23,11 @@ afterEach(() => {
 })
 
 describe('homepage content', () => {
-  it('queries public featured projects and the latest timeline entries', async () => {
+  it('queries public featured work from every collection and the latest experience', async () => {
     find.mockResolvedValue({ docs: [] })
-    expect(await getHomepageData()).toEqual({ settings: null, projects: [], entries: [] })
+    expect(await getHomepageData()).toEqual({
+      settings: null, projects: [], shortFilms: [], writing: [], stills: [], entries: [],
+    })
     expect(find).toHaveBeenCalledWith(expect.objectContaining({
       collection: 'site-settings', limit: 1, sort: '-updatedAt', overrideAccess: false,
     }))
@@ -34,6 +36,15 @@ describe('homepage content', () => {
       where: { and: [{ featured: { equals: true } }, { published: { equals: true } }] },
       overrideAccess: false,
     }))
+    for (const collection of ['short-films', 'writing', 'stills']) {
+      expect(find).toHaveBeenCalledWith(expect.objectContaining({
+        collection,
+        where: { and: [{ featured: { equals: true } }, { published: { equals: true } }] },
+        sort: '-year',
+        limit: 6,
+        overrideAccess: false,
+      }))
+    }
     expect(find).toHaveBeenCalledWith(expect.objectContaining({
       collection: 'timeline', limit: 3, sort: '-startDate', overrideAccess: false,
     }))
@@ -55,7 +66,13 @@ describe('homepage content', () => {
             { id: '2', title: 'Photographs', category: 'Photography', portfolioSections: ['stills'] },
             { id: '3', title: 'Older work', category: 'Other' },
           ]
-        : [{ id: '1', title: 'Editor', organisation: 'Studio', startDate: '2025-01-01' }],
+        : collection === 'short-films'
+          ? [{ id: '4', title: 'New film', year: 2026 }]
+          : collection === 'writing'
+            ? [{ id: '5', title: 'New screenplay', year: 2024 }]
+            : collection === 'stills'
+              ? [{ id: '6', title: 'New photographs', year: 2026 }]
+              : [{ id: '1', title: 'Editor', organisation: 'Studio', startDate: '2025-01-01' }],
     }))
     const first = render(await HomePage())
     for (const id of ['home', 'introduction', 'short-films', 'writing', 'stills', 'experience', 'contact']) {
@@ -65,8 +82,11 @@ describe('homepage content', () => {
     expect(screen.getByText('First introduction')).toBeTruthy()
     expect(screen.getByText('Documentary')).toBeTruthy()
     expect(within(screen.getByRole('region', { name: 'Short Films' })).getByText('Featured film')).toBeTruthy()
+    expect(within(screen.getByRole('region', { name: 'Short Films' })).getByText('New film')).toBeTruthy()
     expect(within(screen.getByRole('region', { name: 'Writing' })).getByText('Featured film')).toBeTruthy()
+    expect(within(screen.getByRole('region', { name: 'Writing' })).getByText('New screenplay')).toBeTruthy()
     expect(within(screen.getByRole('region', { name: 'Stills' })).getByText('Photographs')).toBeTruthy()
+    expect(within(screen.getByRole('region', { name: 'Stills' })).getByText('New photographs')).toBeTruthy()
     expect(within(screen.getByRole('region', { name: 'More Work' })).getByText('Older work')).toBeTruthy()
     expect(screen.getByText('Editor')).toBeTruthy()
     expect(screen.getByRole('link', { name: 'Send an email' }).getAttribute('href')).toBe('mailto:film@example.com')
@@ -78,5 +98,27 @@ describe('homepage content', () => {
     render(await HomePage())
     expect(screen.getByText('Updated introduction')).toBeTruthy()
     expect(document.querySelector('img[src="/media/new-hero.jpg"]')).toBeTruthy()
+  })
+
+  it('orders new and legacy work together and limits each section to six', async () => {
+    find.mockImplementation(async ({ collection }) => ({
+      docs: collection === 'short-films'
+        ? Array.from({ length: 6 }, (_, index) => ({
+            id: `new-${index}`, title: `Film ${index}`, year: 2020 + index,
+          }))
+        : collection === 'projects'
+          ? [
+              { id: 'legacy-new', title: 'Recent legacy film', year: 2026, portfolioSections: ['short-films'] },
+              { id: 'legacy-old', title: 'Old legacy film', year: 2019, portfolioSections: ['short-films'] },
+            ]
+          : [],
+    }))
+    render(await HomePage())
+    const filmCards = within(screen.getByRole('region', { name: 'Short Films' })).getAllByRole('listitem')
+    expect(filmCards).toHaveLength(6)
+    expect(filmCards[0].textContent).toContain('Recent legacy film')
+    expect(filmCards[1].textContent).toContain('Film 5')
+    expect(screen.queryByText('Film 0')).toBeNull()
+    expect(screen.queryByText('Old legacy film')).toBeNull()
   })
 })

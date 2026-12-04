@@ -2,7 +2,9 @@ import type { CollectionConfig } from 'payload'
 
 export const SiteSettings: CollectionConfig = {
   slug: 'site-settings',
+  labels: { singular: 'Home & Introduction', plural: 'Home & Introduction' },
   admin: {
+    description: 'Edit the homepage, biography, images, contact information, and social links. The most recently updated entry is used.',
     useAsTitle: 'fullName',
   },
   access: {
@@ -44,6 +46,7 @@ export const SiteSettings: CollectionConfig = {
       name: 'email',
       type: 'email',
       required: true,
+      label: 'Contact Email',
     },
     {
       name: 'socialLinks',
@@ -77,7 +80,7 @@ export const SiteSettings: CollectionConfig = {
     {
       name: 'homepageIntroduction',
       type: 'richText',
-      label: 'Homepage Introduction',
+      label: 'Introduction',
     },
     {
       name: 'creativeInterests',

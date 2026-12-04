@@ -34,7 +34,14 @@ export const Awards: CollectionConfig = {
       name: 'projectRelationship',
       type: 'relationship',
       relationTo: 'projects',
-      label: 'Project Relationship',
+      label: 'Legacy Project',
+      admin: { condition: (_, siblingData) => Boolean(siblingData?.projectRelationship) },
+    },
+    {
+      name: 'portfolioWork',
+      type: 'relationship',
+      relationTo: ['short-films', 'writing', 'stills'],
+      label: 'Related Work',
     },
     {
       name: 'awardType',

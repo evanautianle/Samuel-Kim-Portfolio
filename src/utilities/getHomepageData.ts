@@ -4,7 +4,7 @@ import { getSiteSettings } from './getSiteSettings'
 
 export async function getHomepageData() {
   const payload = await getPayload({ config: configPromise })
-  const [settings, projects, timeline] = await Promise.all([
+  const [settings, projects, shortFilms, writing, stills, timeline] = await Promise.all([
     getSiteSettings(),
     payload.find({
       collection: 'projects',
@@ -21,6 +21,30 @@ export async function getHomepageData() {
       overrideAccess: false,
     }),
     payload.find({
+      collection: 'short-films',
+      where: { and: [{ featured: { equals: true } }, { published: { equals: true } }] },
+      sort: '-year',
+      limit: 6,
+      depth: 1,
+      overrideAccess: false,
+    }),
+    payload.find({
+      collection: 'writing',
+      where: { and: [{ featured: { equals: true } }, { published: { equals: true } }] },
+      sort: '-year',
+      limit: 6,
+      depth: 1,
+      overrideAccess: false,
+    }),
+    payload.find({
+      collection: 'stills',
+      where: { and: [{ featured: { equals: true } }, { published: { equals: true } }] },
+      sort: '-year',
+      limit: 6,
+      depth: 1,
+      overrideAccess: false,
+    }),
+    payload.find({
       collection: 'timeline',
       sort: '-startDate',
       limit: 3,
@@ -31,6 +55,9 @@ export async function getHomepageData() {
   return {
     settings,
     projects: projects.docs,
+    shortFilms: shortFilms.docs,
+    writing: writing.docs,
+    stills: stills.docs,
     entries: timeline.docs,
   }
 }

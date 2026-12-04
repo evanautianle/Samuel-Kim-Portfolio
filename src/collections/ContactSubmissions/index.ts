@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 export const ContactSubmissions: CollectionConfig = {
   slug: 'contact-submissions',
+  labels: { singular: 'Contact Message', plural: 'Contact Messages' },
   admin: {
     useAsTitle: 'senderName',
     defaultColumns: ['senderName', 'email', 'subject', 'submissionDate', 'status'],

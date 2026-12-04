@@ -10,6 +10,7 @@ import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
 import { Users } from './collections/Users'
 import { Projects } from './collections/Projects'
+import { ShortFilms, Stills, Writing } from './collections/PortfolioWork'
 import { Timeline } from './collections/Timeline'
 import { Awards } from './collections/Awards'
 import { SiteSettings } from './collections/SiteSettings'
@@ -73,9 +74,9 @@ export default buildConfig({
     url: process.env.DATABASE_URL || '',
   }),
   collections: [
-    ...withAdminGroup([Projects, Timeline, Awards, Media, SiteSettings, ContactSubmissions], 'Portfolio'),
+    ...withAdminGroup([SiteSettings, ShortFilms, Writing, Stills, Timeline, Awards, Media, ContactSubmissions], 'Portfolio'),
     ...withAdminGroup([Pages, Posts, Categories], 'Website'),
-    ...withAdminGroup([Users], 'Advanced'),
+    ...withAdminGroup([Projects, Users], 'Advanced'),
   ],
   cors: [getServerSideURL()].filter(Boolean),
   globals: [
