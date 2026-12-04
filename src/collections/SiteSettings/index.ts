@@ -79,6 +79,18 @@ export const SiteSettings: CollectionConfig = {
       type: 'richText',
       label: 'Homepage Introduction',
     },
+    {
+      name: 'creativeInterests',
+      type: 'array',
+      label: 'Creative Interests',
+      fields: [
+        {
+          name: 'interest',
+          type: 'text',
+          required: true,
+        },
+      ],
+    },
   ],
   timestamps: true,
 }

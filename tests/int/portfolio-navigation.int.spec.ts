@@ -1,0 +1,53 @@
+import React from 'react'
+import { cleanup, render, screen, within } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+
+const { settings, globals } = vi.hoisted(() => ({
+  settings: {
+    fullName: 'Filmmaker Name',
+    professionalTitle: 'Director',
+    email: 'film@example.com',
+    socialLinks: [{ platform: 'instagram', url: 'https://instagram.com/example' }],
+  },
+  globals: {
+    header: { navItems: [{ link: { type: 'custom', url: '/about', label: 'About' } }] },
+    footer: { navItems: [{ link: { type: 'custom', url: '/privacy', label: 'Privacy' } }] },
+  },
+}))
+
+vi.mock('@/utilities/getSiteSettings', () => ({ getSiteSettings: async () => settings }))
+vi.mock('@/utilities/getGlobals', () => ({
+  getCachedGlobal: (name: 'header' | 'footer') => async () => globals[name],
+}))
+vi.mock('next/navigation', () => ({ usePathname: () => '/' }))
+vi.mock('@/providers/HeaderTheme', () => ({
+  useHeaderTheme: () => ({ headerTheme: null, setHeaderTheme: () => {} }),
+}))
+vi.mock('@/providers/Theme/ThemeSelector', () => ({ ThemeSelector: () => null }))
+
+import { Header } from '@/Header/Component'
+import { Footer } from '@/Footer/Component'
+
+afterEach(cleanup)
+
+describe('portfolio navigation', () => {
+  it('uses the CMS name, homepage section links and configured header links', async () => {
+    render(await Header())
+    expect(screen.getByRole('link', { name: 'Filmmaker Name' }).getAttribute('href')).toBe('/')
+    const nav = screen.getByRole('navigation', { name: 'Main navigation' })
+    expect(within(nav).getByRole('link', { name: 'Work' }).getAttribute('href')).toBe('/#work')
+    expect(within(nav).getByRole('link', { name: 'Experience' }).getAttribute('href')).toBe('/#experience')
+    expect(within(nav).getByRole('link', { name: 'Contact' }).getAttribute('href')).toBe('/#contact')
+    expect(within(nav).getByRole('link', { name: 'About' }).getAttribute('href')).toBe('/about')
+    expect(screen.queryByAltText('Payload Logo')).toBeNull()
+  })
+
+  it('shows CMS contact details, social links and configured footer links', async () => {
+    render(await Footer())
+    expect(screen.getByText('Director')).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'film@example.com' }).getAttribute('href')).toBe('mailto:film@example.com')
+    expect(screen.getByRole('link', { name: 'instagram' }).getAttribute('href')).toBe('https://instagram.com/example')
+    expect(screen.getByRole('link', { name: 'Privacy' }).getAttribute('href')).toBe('/privacy')
+    expect(screen.queryByAltText('Payload Logo')).toBeNull()
+  })
+})

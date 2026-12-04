@@ -46,6 +46,18 @@ pnpx create-payload-app my-project -t website
 
 That's it! Changes made in `./src` will be reflected in your app. Follow the on-screen instructions to login and create your first admin user. Then check out [Production](#production) once you're ready to build and serve your app, and [Deployment](#deployment) when you're ready to go live.
 
+### Homepage content
+
+The homepage reads its content directly from Payload on each request. In the admin:
+
+- Create a **Site Settings** entry for the name, professional title, hero image, homepage introduction, creative interests, and contact email. Use an image for the hero. If multiple settings entries exist, the most recently updated one is used.
+- Mark projects **Featured** and **Published** to include them in the featured work section. Up to six are shown, ordered by year.
+- Add timeline entries with start dates. The three most recent start dates are shown in the experience preview.
+
+The homepage displays placeholders until content is entered. It replaces the template's CMS `home` page; other CMS pages continue to use the page builder. Project previews are not linked to detail pages yet.
+
+The header links to the homepage's work, experience, and contact sections. Additional header and footer links can be managed in the **Header** and **Footer** globals. The site name, professional title, contact email, and social links in the header and footer come from **Site Settings**.
+
 ## How it works
 
 The Payload config is tailored specifically to the needs of most websites. It is pre-configured in the following ways:

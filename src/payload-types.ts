@@ -946,6 +946,12 @@ export interface SiteSetting {
     };
     [k: string]: unknown;
   } | null;
+  creativeInterests?:
+    | {
+        interest: string;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1649,6 +1655,12 @@ export interface SiteSettingsSelect<T extends boolean = true> {
       };
   cvPdf?: T;
   homepageIntroduction?: T;
+  creativeInterests?:
+    | T
+    | {
+        interest?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
 }

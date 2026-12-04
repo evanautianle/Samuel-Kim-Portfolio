@@ -1,0 +1,6 @@
+export { Hero } from './Hero'
+export { Introduction } from './Introduction'
+export { FeaturedProjects } from './FeaturedProjects'
+export { CreativeInterests } from './CreativeInterests'
+export { ExperiencePreview } from './ExperiencePreview'
+export { HomepageContact } from './HomepageContact'
