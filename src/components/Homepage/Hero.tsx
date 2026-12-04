@@ -11,6 +11,7 @@ export function Hero({ settings }: HeroProps) {
 
   return (
     <section
+      id="home"
       aria-labelledby="homepage-hero-title"
       className="relative isolate flex min-h-[min(82vh,52rem)] items-end overflow-hidden bg-[#101010] text-[#F5F3EF]"
     >

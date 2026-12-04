@@ -54,6 +54,9 @@ describe('homepage content', () => {
         : [{ id: '1', title: 'Editor', organisation: 'Studio', startDate: '2025-01-01' }],
     }))
     const first = render(await HomePage())
+    for (const id of ['home', 'introduction', 'work', 'interests', 'experience', 'contact']) {
+      expect(first.container.querySelector(`section#${id}`)).toBeTruthy()
+    }
     expect(screen.getByRole('heading', { name: 'Filmmaker Name' })).toBeTruthy()
     expect(screen.getByText('First introduction')).toBeTruthy()
     expect(screen.getByText('Documentary')).toBeTruthy()

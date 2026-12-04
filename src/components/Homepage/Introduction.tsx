@@ -11,6 +11,7 @@ export function Introduction({ settings }: IntroductionProps) {
 
   return (
     <section
+      id="introduction"
       aria-labelledby="homepage-introduction-title"
       className="border-b border-[#303030] bg-[#151515] py-16 text-[#F5F3EF] sm:py-24"
     >

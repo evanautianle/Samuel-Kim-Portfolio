@@ -12,6 +12,7 @@ export function CreativeInterests({ settings }: CreativeInterestsProps) {
 
   return (
     <section
+      id="interests"
       aria-labelledby="creative-interests-title"
       className="border-y border-[#303030] bg-[#181818] py-14 text-[#F5F3EF] sm:py-20"
     >

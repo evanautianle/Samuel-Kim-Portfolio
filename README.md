@@ -56,7 +56,7 @@ The homepage reads its content directly from Payload on each request. In the adm
 
 The homepage displays placeholders until content is entered. It replaces the template's CMS `home` page; other CMS pages continue to use the page builder. Project previews are not linked to detail pages yet.
 
-The header links to the homepage's work, experience, and contact sections. Additional header and footer links can be managed in the **Header** and **Footer** globals. The site name, professional title, contact email, and social links in the header and footer come from **Site Settings**.
+The sticky header links to each homepage section. Additional header and footer links can be managed in the **Header** and **Footer** globals. The site name, professional title, contact email, and social links in the header and footer come from **Site Settings**.
 
 ## How it works
 
