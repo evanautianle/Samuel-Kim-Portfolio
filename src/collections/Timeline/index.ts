@@ -1,0 +1,69 @@
+import type { CollectionConfig } from 'payload'
+
+export const Timeline: CollectionConfig = {
+  slug: 'timeline',
+  admin: {
+    useAsTitle: 'title',
+    defaultColumns: ['title', 'organisation', 'type', 'startDate', 'currentPosition'],
+  },
+  access: {
+    read: () => true,
+    create: ({ req }) => req.user ? true : false,
+    update: ({ req }) => req.user ? true : false,
+    delete: ({ req }) => req.user ? true : false,
+  },
+  fields: [
+    {
+      name: 'title',
+      type: 'text',
+      required: true,
+    },
+    {
+      name: 'organisation',
+      type: 'text',
+      required: true,
+    },
+    {
+      name: 'type',
+      type: 'select',
+      options: [
+        { label: 'Education', value: 'education' },
+        { label: 'Experience', value: 'experience' },
+        { label: 'Award', value: 'award' },
+      ],
+      required: true,
+    },
+    {
+      name: 'startDate',
+      type: 'date',
+      required: true,
+      label: 'Start Date',
+    },
+    {
+      name: 'endDate',
+      type: 'date',
+      label: 'End Date',
+    },
+    {
+      name: 'currentPosition',
+      type: 'checkbox',
+      defaultValue: false,
+      label: 'Currently in this position',
+    },
+    {
+      name: 'description',
+      type: 'richText',
+    },
+    {
+      name: 'skills',
+      type: 'array',
+      fields: [
+        {
+          name: 'skill',
+          type: 'text',
+        },
+      ],
+    },
+  ],
+  timestamps: true,
+}
