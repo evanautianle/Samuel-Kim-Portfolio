@@ -24,7 +24,7 @@ import { getServerSideURL } from './utilities/getURL'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
-const withAdminGroup = (collections: CollectionConfig[], group: string): CollectionConfig[] =>
+const withAdminGroup = (collections: CollectionConfig[], group: string | false): CollectionConfig[] =>
   collections.map((collection) => ({
     ...collection,
     admin: { ...collection.admin, group, hideAPIURL: true },
@@ -74,9 +74,12 @@ export default buildConfig({
     url: process.env.DATABASE_URL || '',
   }),
   collections: [
-    ...withAdminGroup([SiteSettings, ShortFilms, Writing, Stills, Timeline, Awards, Media, ContactSubmissions], 'Portfolio'),
-    ...withAdminGroup([Pages, Posts, Categories], 'Website'),
-    ...withAdminGroup([Projects, Users], 'Advanced'),
+    ...withAdminGroup([SiteSettings, ShortFilms, Writing, Stills, Timeline], 'Portfolio'),
+    ...withAdminGroup([Awards], false),
+    ...withAdminGroup([Media, ContactSubmissions], 'Portfolio'),
+    ...withAdminGroup([Pages], 'Website'),
+    ...withAdminGroup([Posts, Categories, Projects], false),
+    ...withAdminGroup([Users], 'Advanced'),
   ],
   cors: [getServerSideURL()].filter(Boolean),
   globals: [

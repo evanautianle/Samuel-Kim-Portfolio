@@ -12,14 +12,16 @@ describe('portfolio admin experience', () => {
   it('groups portfolio and template tools without removing their collections', async () => {
     const config = await configPromise
     const groups = Object.fromEntries(config.collections.map(({ slug, admin }) => [slug, admin.group]))
-    expect(groups.projects).toBe('Advanced')
+    for (const slug of ['awards', 'projects', 'posts', 'categories']) {
+      expect(groups[slug]).toBe(false)
+      expect(config.collections.find((collection) => collection.slug === slug)?.admin.hidden).not.toBe(true)
+    }
     expect(groups['short-films']).toBe('Portfolio')
     expect(groups.writing).toBe('Portfolio')
     expect(groups.stills).toBe('Portfolio')
     expect(groups['site-settings']).toBe('Portfolio')
     expect(groups['contact-submissions']).toBe('Portfolio')
     expect(groups.pages).toBe('Website')
-    expect(groups.posts).toBe('Website')
     expect(groups.users).toBe('Advanced')
     expect(groups.redirects).toBe('Advanced')
     expect(groups.forms).toBe('Advanced')

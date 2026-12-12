@@ -9,6 +9,7 @@ export interface FeaturedProject {
   thumbnail?: string | Media | null
   year?: number | null
   synopsis?: string | null
+  youtubeUrl?: string | null
 }
 
 interface FeaturedProjectsProps {
@@ -59,6 +60,7 @@ export function FeaturedProjects({ projects, id, title, description }: FeaturedP
                     category={project.category || 'Project'}
                     thumbnail={thumbnail}
                     year={project.year ?? undefined}
+                    href={project.youtubeUrl || undefined}
                   />
                   {project.synopsis && (
                     <p className="mt-3 font-body text-sm leading-relaxed text-[#A5A5A5]">

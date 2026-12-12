@@ -47,12 +47,25 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
     </>
   )
 
+  const isExternalLink = href && (href.startsWith('http://') || href.startsWith('https://'))
+
   return (
     <div className={cn('group', className)} {...props}>
       {href ? (
-        <Link href={href} className="block rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B78A63]">
-          {content}
-        </Link>
+        isExternalLink ? (
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B78A63]"
+          >
+            {content}
+          </a>
+        ) : (
+          <Link href={href} className="block rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B78A63]">
+            {content}
+          </Link>
+        )
       ) : content}
     </div>
   )
