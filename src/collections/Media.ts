@@ -42,8 +42,6 @@ export const Media: CollectionConfig = {
   upload: {
     // Upload to the public/media directory - Next.js Image Optimization handles resizing
     staticDir: path.resolve(dirname, '../../public/media'),
-    adminThumbnail: false,
-    focalPoint: false,
     imageSizes: [],
   },
 }
