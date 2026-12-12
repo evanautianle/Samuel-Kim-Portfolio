@@ -25,11 +25,24 @@ interface FeaturedProjectsProps {
 
 export function FeaturedProjects({ projects, id, title, description }: FeaturedProjectsProps) {
   const stillImages: StillImage[] = id === 'stills' ? projects.flatMap((project) => {
-    const imageUrl = typeof project.thumbnail === 'object' && project.thumbnail
-      ? project.thumbnail.url
-      : null
-    return imageUrl
-      ? [{ key: project.id, src: imageUrl, year: project.year, description: project.synopsis }]
+    const image = typeof project.thumbnail === 'object' ? project.thumbnail : null
+    const variants = [image?.sizes?.thumbnail, image?.sizes?.small, image?.sizes?.medium, image?.sizes?.large, image?.sizes?.xlarge]
+    const widths = new Map<number, string>()
+    for (const variant of variants) {
+      if (variant?.url && variant.width) {
+        widths.set(variant.width, variant.url.replace(/[,\s]/g, encodeURIComponent))
+      }
+    }
+    const srcSet = Array.from(widths, ([width, url]) => `${url} ${width}w`).join(', ') || undefined
+    return image?.url
+      ? [{
+          key: project.id,
+          src: image.url,
+          thumbnailSrc: image.sizes?.small?.url || image.sizes?.thumbnail?.url || image.url,
+          srcSet,
+          year: project.year,
+          description: project.synopsis,
+        }]
       : []
   }) : []
 

@@ -166,7 +166,14 @@ describe('homepage content', () => {
       find.mockImplementation(async ({ collection }) => ({
         docs: collection === 'stills' ? [{
           id: '1', year: 2025, synopsis: 'Behind the scenes',
-          thumbnail: { url: '/cover.jpg' },
+          thumbnail: {
+            url: '/cover.jpg',
+            sizes: {
+              thumbnail: { url: '/cover-300.jpg', width: 300 },
+              small: { url: '/cover-600.jpg', width: 600 },
+              medium: { url: '/cover-900.jpg', width: 900 },
+            },
+          },
           gallery: [
             { image: { url: '/cover.jpg' } },
             { image: { url: '/still.jpg' }, caption: 'A quiet moment' },
@@ -177,11 +184,15 @@ describe('homepage content', () => {
       const gallery = within(screen.getByRole('region', { name: 'Stills' }))
       const cards = gallery.getAllByRole('button', { name: 'View image: Behind the scenes' })
       expect(cards).toHaveLength(1)
+      const thumbnail = cards[0].querySelector('img')
+      expect(thumbnail?.getAttribute('src')).toBe('/cover-600.jpg')
+      expect(thumbnail?.getAttribute('srcset')).toBe('/cover-300.jpg 300w, /cover-600.jpg 600w, /cover-900.jpg 900w')
       expect(within(cards[0]).getByText('Behind the scenes')).toBeTruthy()
       expect(within(cards[0]).getByText('2025')).toBeTruthy()
       fireEvent.click(cards[0])
       const dialog = screen.getByRole('dialog', { name: 'Image details' })
       expect(within(dialog).getByRole('img').getAttribute('src')).toBe('/cover.jpg')
+      expect(within(dialog).getByRole('img').getAttribute('srcset')).toBe('/cover-300.jpg 300w, /cover-600.jpg 600w, /cover-900.jpg 900w')
       expect(within(dialog).getByText('Behind the scenes')).toBeTruthy()
       expect(within(dialog).getByText('2025')).toBeTruthy()
       fireEvent.click(within(dialog).getByRole('button', { name: 'Close image' }))
@@ -203,6 +214,8 @@ describe('homepage content', () => {
         : [],
     }))
     render(await HomePage())
-    expect(within(screen.getByRole('region', { name: 'Stills' })).getAllByRole('listitem')).toHaveLength(8)
+    const cards = within(screen.getByRole('region', { name: 'Stills' })).getAllByRole('listitem')
+    expect(cards).toHaveLength(8)
+    expect(cards[0].querySelector('img')?.getAttribute('src')).toBe('/image-0.jpg')
   })
 })
