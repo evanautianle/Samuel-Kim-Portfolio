@@ -9,7 +9,7 @@ import type { Header } from '@/payload-types'
 import { HeaderNav } from './Nav'
 
 interface HeaderClientProps {
-  data: Header
+  data: Header | null
   name?: string | null
 }
 
@@ -19,6 +19,10 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data, name }) => {
   const [theme, setTheme] = useState<string | null>(null)
   const { headerTheme, setHeaderTheme } = useHeaderTheme()
   const pathname = usePathname()
+
+  if (!data) {
+    return <header className="text-black dark:text-white" ref={headerRef} />
+  }
 
   useEffect(() => {
     const header = headerRef.current
