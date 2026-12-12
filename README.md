@@ -51,7 +51,8 @@ That's it! Changes made in `./src` will be reflected in your app. Follow the on-
 The homepage reads its content directly from Payload on each request. In the admin:
 
 - Create a **Home & Introduction** entry for the name, professional title, hero image, introduction, creative interests, and contact email. Use an image for the hero. If multiple entries exist, the most recently updated one is used.
-- Add work to **Short Films**, **Writing**, or **Stills**. Select **Published** and **Show on homepage** to display it. Up to six items are shown per section, ordered by year. To show work in multiple sections, add it to each relevant collection.
+- Add work to **Short Films** or **Writing**. Select **Published** and **Show on homepage** to display it. Up to six items are shown per section, ordered by year. To show work in multiple sections, add it to each relevant collection.
+- Add an image, description, and year to **Stills**. Each saved still appears in the homepage gallery.
 - Add **Experience** entries with start dates. The three most recent start dates are shown in the experience preview.
 
 Existing projects remain in the hidden **Legacy Projects** collection at `/admin/collections/projects`, and existing award links continue to refer to them. Featured, published legacy projects still appear in their assigned homepage sections; unassigned ones appear under **More Work**. They are not automatically copied into the new collections. If you recreate a legacy project in a new collection, uncheck its legacy **Featured** setting to avoid displaying it twice.

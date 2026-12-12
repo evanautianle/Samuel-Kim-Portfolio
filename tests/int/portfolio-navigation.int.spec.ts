@@ -1,5 +1,5 @@
 import React from 'react'
-import { cleanup, render, screen, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 const { settings, globals } = vi.hoisted(() => ({
@@ -53,5 +53,34 @@ describe('portfolio navigation', () => {
     expect(screen.getByRole('link', { name: 'instagram' }).getAttribute('href')).toBe('https://instagram.com/example')
     expect(screen.getByRole('link', { name: 'Privacy' }).getAttribute('href')).toBe('/privacy')
     expect(screen.queryByAltText('Payload Logo')).toBeNull()
+  })
+
+  it('toggles the mobile menu and closes it on navigation or Escape', async () => {
+    render(await Header())
+    const button = screen.getByRole('button', { name: 'Open menu' })
+    const nav = screen.getByRole('navigation', { name: 'Main navigation' })
+    expect(button.getAttribute('aria-controls')).toBe(nav.id)
+    expect(button.getAttribute('aria-expanded')).toBe('false')
+    expect(nav.className).toContain('hidden')
+    expect(nav.className).toContain('lg:flex')
+    expect(nav.className.split(' ')).toContain('absolute')
+    expect(nav.className.split(' ')).toContain('lg:static')
+
+    fireEvent.click(button)
+    expect(button.getAttribute('aria-expanded')).toBe('true')
+    expect(nav.className.split(' ')).not.toContain('hidden')
+    fireEvent.click(within(nav).getByRole('link', { name: 'Writing' }))
+    expect(button.getAttribute('aria-expanded')).toBe('false')
+
+    fireEvent.click(button)
+    const contact = within(nav).getByRole('link', { name: 'Contact' })
+    contact.focus()
+    fireEvent.keyDown(contact, { key: 'Escape' })
+    expect(button.getAttribute('aria-expanded')).toBe('false')
+    expect(document.activeElement).toBe(button)
+
+    fireEvent.click(button)
+    fireEvent.click(within(nav).getByRole('link', { name: 'About' }))
+    expect(button.getAttribute('aria-expanded')).toBe('false')
   })
 })

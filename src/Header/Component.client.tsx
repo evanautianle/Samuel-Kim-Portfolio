@@ -52,7 +52,7 @@ export const HeaderClient: React.FC<HeaderClientProps> = ({ data, name }) => {
 
   return (
     <header ref={headerRef} className="sticky top-0 z-50 bg-[#101010] text-[#F5F3EF]" {...(theme ? { 'data-theme': theme } : {})}>
-      <div className="mx-auto flex w-full max-w-[80rem] flex-col items-start justify-between gap-x-8 gap-y-4 px-5 py-4 sm:px-8 lg:flex-row lg:items-center lg:px-12">
+      <div className="mx-auto flex w-full max-w-[80rem] flex-wrap items-center justify-between gap-x-8 px-5 py-4 sm:px-8 lg:flex-nowrap lg:px-12">
         <Link href="/" className="font-heading text-xl font-semibold tracking-wide text-[#F5F3EF] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B78A63]">
           {name || 'Portfolio'}
         </Link>
