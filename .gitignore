@@ -1,5 +1,4 @@
 build
-dist / media
 node_modules
 .DS_Store
 .env
@@ -7,10 +6,11 @@ node_modules
 next-env.d.ts
 .vercel
 
-# Payload default media upload directory - allow media files but keep folder structure
-# public/media/
-public/media/**
+# Payload default media upload directory - track media files
+# Allow all files in media folder but keep .gitkeep
+public/media/*
 !public/media/.gitkeep
+!public/media/**
 
 public/robots.txt
 public/sitemap*.xml
