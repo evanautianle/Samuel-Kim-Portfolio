@@ -20,6 +20,7 @@ import { Header } from './Header/config'
 import { plugins } from './plugins'
 import { defaultLexical } from '@/fields/defaultLexical'
 import { getServerSideURL } from './utilities/getURL'
+import { vercelBlobStorage } from './utilities/vercelBlobStorageAdapter'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -73,6 +74,7 @@ export default buildConfig({
   db: mongooseAdapter({
     url: process.env.DATABASE_URL || '',
   }),
+  storage: vercelBlobStorage(),
   collections: [
     ...withAdminGroup([SiteSettings, ShortFilms, Writing, Stills, Timeline], 'Portfolio'),
     ...withAdminGroup([Awards], false),
