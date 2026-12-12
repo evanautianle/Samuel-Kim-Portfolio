@@ -1,6 +1,5 @@
 import { Container } from '@/components/DesignSystem/Layout'
 import { TimelineItem } from '@/components/DesignSystem/MediaComponents'
-import RichText from '@/components/RichText'
 import type { Timeline } from '@/payload-types'
 
 interface ExperiencePreviewProps {
@@ -38,11 +37,6 @@ export function ExperiencePreview({ entries }: ExperiencePreviewProps) {
                   current={Boolean(entry.currentPosition)}
                   className="pb-10"
                 />
-                {entry.description && (
-                  <div className="mb-8 ml-8 max-w-[42rem] font-body text-sm leading-relaxed text-[#A5A5A5]">
-                    <RichText data={entry.description} enableGutter={false} />
-                  </div>
-                )}
               </li>
             ))}
           </ol>

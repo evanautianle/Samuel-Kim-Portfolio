@@ -5,6 +5,7 @@ import configPromise from '@/payload.config'
 import BeforeDashboard from '@/components/BeforeDashboard'
 import { Awards } from '@/collections/Awards'
 import { ShortFilms, Writing, Stills } from '@/collections/PortfolioWork'
+import { Timeline } from '@/collections/Timeline'
 
 afterEach(cleanup)
 
@@ -66,6 +67,13 @@ describe('portfolio admin experience', () => {
       expect.objectContaining({ name: 'published', defaultValue: true, admin: expect.objectContaining({ hidden: true }) }),
       expect.objectContaining({ name: 'title', admin: expect.objectContaining({ hidden: true }) }),
       expect.objectContaining({ name: 'gallery', admin: expect.objectContaining({ hidden: true }) }),
+    ]))
+  })
+
+  it('hides experience descriptions and skills in the editor', () => {
+    expect(Timeline.fields).toEqual(expect.arrayContaining([
+      expect.objectContaining({ name: 'description', admin: expect.objectContaining({ hidden: true }) }),
+      expect.objectContaining({ name: 'skills', admin: expect.objectContaining({ hidden: true }) }),
     ]))
   })
 

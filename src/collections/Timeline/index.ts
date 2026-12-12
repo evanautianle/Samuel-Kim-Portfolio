@@ -55,10 +55,12 @@ export const Timeline: CollectionConfig = {
     {
       name: 'description',
       type: 'richText',
+      admin: { hidden: true },
     },
     {
       name: 'skills',
       type: 'array',
+      admin: { hidden: true },
       fields: [
         {
           name: 'skill',

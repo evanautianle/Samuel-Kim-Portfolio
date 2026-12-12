@@ -80,7 +80,7 @@ describe('homepage content', () => {
             ? [{ id: '5', title: 'New screenplay', year: 2024 }]
             : collection === 'stills'
               ? [{ id: '6', synopsis: 'New image', thumbnail: { url: '/new.jpg' }, year: 2026 }]
-              : [{ id: '1', title: 'Editor', organisation: 'Studio', startDate: '2025-01-01' }],
+              : [{ id: '1', title: 'Editor', organisation: 'Studio', startDate: '2025-01-01', description: { root: { children: [{ text: 'Old experience description' }] } } }],
     }))
     const first = render(await HomePage())
     for (const id of ['home', 'introduction', 'short-films', 'writing', 'stills', 'experience', 'contact']) {
@@ -97,6 +97,7 @@ describe('homepage content', () => {
     expect(within(screen.getByRole('region', { name: 'Stills' })).getByText('New image')).toBeTruthy()
     expect(within(screen.getByRole('region', { name: 'More Work' })).getByText('Older work')).toBeTruthy()
     expect(screen.getByText('Editor')).toBeTruthy()
+    expect(screen.queryByText('Old experience description')).toBeNull()
     expect(screen.getByRole('link', { name: 'Send an email' }).getAttribute('href')).toBe('mailto:film@example.com')
     expect(first.container.querySelector('img[src="/media/hero.jpg"]')).toBeTruthy()
 
