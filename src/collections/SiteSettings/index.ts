@@ -31,12 +31,6 @@ export const SiteSettings: CollectionConfig = {
       type: 'richText',
     },
     {
-      name: 'profileImage',
-      type: 'upload',
-      relationTo: 'media',
-      label: 'Profile Image',
-    },
-    {
       name: 'heroImage',
       type: 'upload',
       relationTo: 'media',
@@ -70,12 +64,6 @@ export const SiteSettings: CollectionConfig = {
           type: 'text',
         },
       ],
-    },
-    {
-      name: 'cvPdf',
-      type: 'upload',
-      relationTo: 'media',
-      label: 'CV PDF',
     },
     {
       name: 'homepageIntroduction',

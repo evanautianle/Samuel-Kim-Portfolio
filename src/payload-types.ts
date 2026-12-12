@@ -192,7 +192,6 @@ export interface SiteSetting {
     };
     [k: string]: unknown;
   } | null;
-  profileImage?: (string | null) | Media;
   heroImage?: (string | null) | Media;
   email: string;
   socialLinks?:
@@ -202,7 +201,6 @@ export interface SiteSetting {
         id?: string | null;
       }[]
     | null;
-  cvPdf?: (string | null) | Media;
   homepageIntroduction?: {
     root: {
       type: string;
@@ -1323,7 +1321,6 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   fullName?: T;
   professionalTitle?: T;
   biography?: T;
-  profileImage?: T;
   heroImage?: T;
   email?: T;
   socialLinks?:
@@ -1333,7 +1330,6 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         url?: T;
         id?: T;
       };
-  cvPdf?: T;
   homepageIntroduction?: T;
   creativeInterests?:
     | T
