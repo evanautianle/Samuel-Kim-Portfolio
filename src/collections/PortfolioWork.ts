@@ -5,15 +5,6 @@ const filmFields: Field[] = [
   { name: 'youtubeUrl', type: 'text', label: 'YouTube URL' },
 ]
 
-const gallery: Field = {
-  name: 'gallery',
-  type: 'array',
-  fields: [
-    { name: 'image', type: 'upload', relationTo: 'media', required: true },
-    { name: 'caption', type: 'text' },
-  ],
-}
-
 function portfolioCollection(
   slug: string,
   singular: string,
@@ -79,10 +70,37 @@ export const Writing = portfolioCollection(
   { hideThumbnail: true },
 )
 
-export const Stills = portfolioCollection(
-  'stills',
-  'Still',
-  'Stills',
-  'Add photography, design, and other visual work.',
-  [gallery],
-)
+export const Stills: CollectionConfig = {
+  slug: 'stills',
+  labels: { singular: 'Still', plural: 'Stills' },
+  admin: {
+    useAsTitle: 'synopsis',
+    defaultColumns: ['thumbnail', 'synopsis', 'year'],
+    description: 'Add an image, description, and year. Saved stills appear on the homepage.',
+  },
+  access: {
+    read: ({ req }) => req.user ? true : { published: { equals: true } },
+    create: authenticated,
+    update: authenticated,
+    delete: authenticated,
+  },
+  fields: [
+    { name: 'thumbnail', type: 'upload', relationTo: 'media', label: 'Image', required: true, filterOptions: { mimeType: { like: 'image/' } } },
+    { name: 'synopsis', type: 'textarea', label: 'Description' },
+    { name: 'year', type: 'number' },
+    { name: 'title', type: 'text', admin: { hidden: true } },
+    { name: 'category', type: 'text', admin: { hidden: true } },
+    {
+      name: 'gallery',
+      type: 'array',
+      admin: { hidden: true },
+      fields: [
+        { name: 'image', type: 'upload', relationTo: 'media', required: true },
+        { name: 'caption', type: 'text' },
+      ],
+    },
+    { name: 'featured', type: 'checkbox', defaultValue: true, admin: { hidden: true } },
+    { name: 'published', type: 'checkbox', defaultValue: true, admin: { hidden: true } },
+  ],
+  timestamps: true,
+}

@@ -17,10 +17,11 @@ export default async function HomePage() {
   const unassigned = projects.filter((project) =>
     !sections.some((section) => project.portfolioSections?.includes(section)),
   )
-  const featured = (current: FeaturedProject[], section: (typeof sections)[number]) =>
-    [...current, ...projects.filter((project) => project.portfolioSections?.includes(section))]
+  const featured = (current: FeaturedProject[], section: (typeof sections)[number]) => {
+    const items = [...current, ...projects.filter((project) => project.portfolioSections?.includes(section))]
       .sort((a, b) => (b.year ?? 0) - (a.year ?? 0))
-      .slice(0, 6)
+    return section === 'stills' ? items : items.slice(0, 6)
+  }
 
   return (
     <main data-theme="dark">

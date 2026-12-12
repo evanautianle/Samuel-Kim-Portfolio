@@ -1,5 +1,5 @@
 import React from 'react'
-import { cleanup, render, screen, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 const { find } = vi.hoisted(() => ({ find: vi.fn() }))
@@ -36,7 +36,7 @@ describe('homepage content', () => {
       where: { and: [{ featured: { equals: true } }, { published: { equals: true } }] },
       overrideAccess: false,
     }))
-    for (const collection of ['short-films', 'writing', 'stills']) {
+    for (const collection of ['short-films', 'writing']) {
       expect(find).toHaveBeenCalledWith(expect.objectContaining({
         collection,
         where: { and: [{ featured: { equals: true } }, { published: { equals: true } }] },
@@ -45,6 +45,14 @@ describe('homepage content', () => {
         overrideAccess: false,
       }))
     }
+    expect(find).toHaveBeenCalledWith(expect.objectContaining({
+      collection: 'stills',
+      where: { and: [{ featured: { equals: true } }, { published: { equals: true } }] },
+      sort: '-year',
+      limit: 0,
+      pagination: false,
+      overrideAccess: false,
+    }))
     expect(find).toHaveBeenCalledWith(expect.objectContaining({
       collection: 'timeline', limit: 3, sort: '-startDate', overrideAccess: false,
     }))
@@ -63,7 +71,7 @@ describe('homepage content', () => {
       docs: collection === 'site-settings' ? [settings] : collection === 'projects'
         ? [
             { id: '1', title: 'Featured film', category: 'Fiction', year: 2025, portfolioSections: ['short-films', 'writing'] },
-            { id: '2', title: 'Photographs', category: 'Photography', portfolioSections: ['stills'] },
+            { id: '2', title: 'Photographs', synopsis: 'Legacy image', thumbnail: { url: '/legacy.jpg' }, category: 'Photography', portfolioSections: ['stills'] },
             { id: '3', title: 'Older work', category: 'Other' },
           ]
         : collection === 'short-films'
@@ -71,7 +79,7 @@ describe('homepage content', () => {
           : collection === 'writing'
             ? [{ id: '5', title: 'New screenplay', year: 2024 }]
             : collection === 'stills'
-              ? [{ id: '6', title: 'New photographs', year: 2026 }]
+              ? [{ id: '6', synopsis: 'New image', thumbnail: { url: '/new.jpg' }, year: 2026 }]
               : [{ id: '1', title: 'Editor', organisation: 'Studio', startDate: '2025-01-01' }],
     }))
     const first = render(await HomePage())
@@ -85,8 +93,8 @@ describe('homepage content', () => {
     expect(within(screen.getByRole('region', { name: 'Short Films' })).getByText('New film')).toBeTruthy()
     expect(within(screen.getByRole('region', { name: 'Writing' })).getByText('Featured film')).toBeTruthy()
     expect(within(screen.getByRole('region', { name: 'Writing' })).getByText('New screenplay')).toBeTruthy()
-    expect(within(screen.getByRole('region', { name: 'Stills' })).getByText('Photographs')).toBeTruthy()
-    expect(within(screen.getByRole('region', { name: 'Stills' })).getByText('New photographs')).toBeTruthy()
+    expect(within(screen.getByRole('region', { name: 'Stills' })).getByText('Legacy image')).toBeTruthy()
+    expect(within(screen.getByRole('region', { name: 'Stills' })).getByText('New image')).toBeTruthy()
     expect(within(screen.getByRole('region', { name: 'More Work' })).getByText('Older work')).toBeTruthy()
     expect(screen.getByText('Editor')).toBeTruthy()
     expect(screen.getByRole('link', { name: 'Send an email' }).getAttribute('href')).toBe('mailto:film@example.com')
@@ -142,5 +150,58 @@ describe('homepage content', () => {
     expect(writing.queryByRole('link', { name: /no document/i })).toBeNull()
     expect(writing.queryAllByRole('img')).toHaveLength(0)
     expect(writing.getAllByRole('listitem')[0].querySelector('svg')).toBeTruthy()
+  })
+
+  it('shows each still as one image with its description and year in an enlarged dialog', async () => {
+    const showModal = Object.getOwnPropertyDescriptor(HTMLDialogElement.prototype, 'showModal')
+    const close = Object.getOwnPropertyDescriptor(HTMLDialogElement.prototype, 'close')
+    Object.defineProperty(HTMLDialogElement.prototype, 'showModal', {
+      configurable: true, value() { this.setAttribute('open', '') },
+    })
+    Object.defineProperty(HTMLDialogElement.prototype, 'close', {
+      configurable: true, value() { this.removeAttribute('open'); this.dispatchEvent(new Event('close')) },
+    })
+    try {
+      find.mockImplementation(async ({ collection }) => ({
+        docs: collection === 'stills' ? [{
+          id: '1', year: 2025, synopsis: 'Behind the scenes',
+          thumbnail: { url: '/cover.jpg' },
+          gallery: [
+            { image: { url: '/cover.jpg' } },
+            { image: { url: '/still.jpg' }, caption: 'A quiet moment' },
+          ],
+        }] : [],
+      }))
+      render(await HomePage())
+      const gallery = within(screen.getByRole('region', { name: 'Stills' }))
+      const cards = gallery.getAllByRole('button', { name: 'View image: Behind the scenes' })
+      expect(cards).toHaveLength(1)
+      expect(within(cards[0]).getByText('Behind the scenes')).toBeTruthy()
+      expect(within(cards[0]).getByText('2025')).toBeTruthy()
+      fireEvent.click(cards[0])
+      const dialog = screen.getByRole('dialog', { name: 'Image details' })
+      expect(within(dialog).getByRole('img').getAttribute('src')).toBe('/cover.jpg')
+      expect(within(dialog).getByText('Behind the scenes')).toBeTruthy()
+      expect(within(dialog).getByText('2025')).toBeTruthy()
+      fireEvent.click(within(dialog).getByRole('button', { name: 'Close image' }))
+      expect(screen.queryByRole('dialog')).toBeNull()
+    } finally {
+      if (showModal) Object.defineProperty(HTMLDialogElement.prototype, 'showModal', showModal)
+      else Reflect.deleteProperty(HTMLDialogElement.prototype, 'showModal')
+      if (close) Object.defineProperty(HTMLDialogElement.prototype, 'close', close)
+      else Reflect.deleteProperty(HTMLDialogElement.prototype, 'close')
+    }
+  })
+
+  it('shows more than six stills in the gallery', async () => {
+    find.mockImplementation(async ({ collection }) => ({
+      docs: collection === 'stills'
+        ? Array.from({ length: 8 }, (_, index) => ({
+            id: `still-${index}`, synopsis: `Image ${index}`, thumbnail: { url: `/image-${index}.jpg` },
+          }))
+        : [],
+    }))
+    render(await HomePage())
+    expect(within(screen.getByRole('region', { name: 'Stills' })).getAllByRole('listitem')).toHaveLength(8)
   })
 })

@@ -41,12 +41,12 @@ describe('portfolio admin experience', () => {
 
   it('hides writing covers without removing the stored field or generating new covers', () => {
     expect(Writing.fields).toEqual(expect.arrayContaining([
-      expect.objectContaining({ name: 'thumbnail', admin: { hidden: true } }),
+      expect.objectContaining({ name: 'thumbnail', admin: expect.objectContaining({ hidden: true }) }),
     ]))
     expect(Writing.hooks?.beforeChange).toBeUndefined()
     for (const collection of [ShortFilms, Stills]) {
       expect(collection.fields).toEqual(expect.arrayContaining([
-        expect.objectContaining({ name: 'thumbnail', admin: undefined }),
+        expect.objectContaining({ name: 'thumbnail', admin: expect.not.objectContaining({ hidden: true }) }),
       ]))
     }
   })
@@ -55,6 +55,17 @@ describe('portfolio admin experience', () => {
     expect(Awards.fields).toEqual(expect.arrayContaining([
       expect.objectContaining({ name: 'projectRelationship', relationTo: 'projects' }),
       expect.objectContaining({ name: 'portfolioWork', relationTo: ['short-films', 'writing', 'stills'] }),
+    ]))
+  })
+
+  it('requires an image and automatically displays new stills', () => {
+    expect(Stills.fields).toEqual(expect.arrayContaining([
+      expect.objectContaining({ name: 'thumbnail', required: true }),
+      expect.objectContaining({ name: 'synopsis', label: 'Description' }),
+      expect.objectContaining({ name: 'featured', defaultValue: true, admin: expect.objectContaining({ hidden: true }) }),
+      expect.objectContaining({ name: 'published', defaultValue: true, admin: expect.objectContaining({ hidden: true }) }),
+      expect.objectContaining({ name: 'title', admin: expect.objectContaining({ hidden: true }) }),
+      expect.objectContaining({ name: 'gallery', admin: expect.objectContaining({ hidden: true }) }),
     ]))
   })
 

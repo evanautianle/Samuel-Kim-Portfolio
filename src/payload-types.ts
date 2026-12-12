@@ -391,18 +391,18 @@ export interface Writing {
   createdAt: string;
 }
 /**
- * Add photography, design, and other visual work.
+ * Add an image, description, and year. Saved stills appear on the homepage.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "stills".
  */
 export interface Still {
   id: string;
-  title: string;
-  category?: string | null;
+  thumbnail: string | Media;
   synopsis?: string | null;
-  thumbnail?: (string | null) | Media;
   year?: number | null;
+  title?: string | null;
+  category?: string | null;
   gallery?:
     | {
         image: string | Media;
@@ -410,9 +410,6 @@ export interface Still {
         id?: string | null;
       }[]
     | null;
-  /**
-   * Select this and Published to display the item on the homepage.
-   */
   featured?: boolean | null;
   published?: boolean | null;
   updatedAt: string;
@@ -1441,11 +1438,11 @@ export interface WritingSelect<T extends boolean = true> {
  * via the `definition` "stills_select".
  */
 export interface StillsSelect<T extends boolean = true> {
+  thumbnail?: T;
+  synopsis?: T;
+  year?: T;
   title?: T;
   category?: T;
-  synopsis?: T;
-  thumbnail?: T;
-  year?: T;
   gallery?:
     | T
     | {

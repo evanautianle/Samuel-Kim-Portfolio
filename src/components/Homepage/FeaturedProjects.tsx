@@ -3,10 +3,11 @@ import { safeMediaUrl } from '@/components/DesignSystem/EmbeddedMedia'
 import { ProjectCard } from '@/components/DesignSystem/MediaComponents'
 import type { Media } from '@/payload-types'
 import { FileText } from 'lucide-react'
+import { StillsGallery, type StillImage } from './StillsGallery'
 
 export interface FeaturedProject {
   id: string
-  title: string
+  title?: string | null
   category?: string | null
   thumbnail?: string | Media | null
   year?: number | null
@@ -23,6 +24,15 @@ interface FeaturedProjectsProps {
 }
 
 export function FeaturedProjects({ projects, id, title, description }: FeaturedProjectsProps) {
+  const stillImages: StillImage[] = id === 'stills' ? projects.flatMap((project) => {
+    const imageUrl = typeof project.thumbnail === 'object' && project.thumbnail
+      ? project.thumbnail.url
+      : null
+    return imageUrl
+      ? [{ key: project.id, src: imageUrl, year: project.year, description: project.synopsis }]
+      : []
+  }) : []
+
   return (
     <section
       id={id}
@@ -48,7 +58,9 @@ export function FeaturedProjects({ projects, id, title, description }: FeaturedP
           </p>
         </div>
 
-        {projects.length > 0 ? (
+        {id === 'stills' && stillImages.length > 0 ? (
+          <StillsGallery images={stillImages} />
+        ) : id !== 'stills' && projects.length > 0 ? (
           <ul className={`grid list-none grid-cols-1 gap-x-7 p-0 md:grid-cols-2 lg:grid-cols-3 ${id === 'writing' ? 'gap-y-4' : 'gap-y-12'}`}>
             {projects.map((project) => {
               if (id === 'writing') {
@@ -90,7 +102,7 @@ export function FeaturedProjects({ projects, id, title, description }: FeaturedP
               return (
                 <li key={project.id}>
                   <ProjectCard
-                    title={project.title}
+                    title={project.title || 'Project'}
                     category={project.category || 'Project'}
                     thumbnail={thumbnail}
                     year={project.year ?? undefined}
