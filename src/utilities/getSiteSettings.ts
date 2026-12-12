@@ -3,14 +3,19 @@ import { getPayload } from 'payload'
 import { cache } from 'react'
 
 export const getSiteSettings = cache(async () => {
-  const payload = await getPayload({ config: configPromise })
-  const result = await payload.find({
-    collection: 'site-settings',
-    limit: 1,
-    sort: '-updatedAt',
-    depth: 1,
-    overrideAccess: false,
-  })
+  try {
+    const payload = await getPayload({ config: configPromise })
+    const result = await payload.find({
+      collection: 'site-settings',
+      limit: 1,
+      sort: '-updatedAt',
+      depth: 1,
+      overrideAccess: false,
+    })
 
-  return result.docs[0] ?? null
+    return result.docs[0] ?? null
+  } catch (error) {
+    console.warn('Could not fetch site settings:', error)
+    return null
+  }
 })
