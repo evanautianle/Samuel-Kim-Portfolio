@@ -1,6 +1,8 @@
 import { Container } from '@/components/DesignSystem/Layout'
+import { safeMediaUrl } from '@/components/DesignSystem/EmbeddedMedia'
 import { ProjectCard } from '@/components/DesignSystem/MediaComponents'
 import type { Media } from '@/payload-types'
+import { FileText } from 'lucide-react'
 
 export interface FeaturedProject {
   id: string
@@ -10,6 +12,7 @@ export interface FeaturedProject {
   year?: number | null
   synopsis?: string | null
   youtubeUrl?: string | null
+  screenplayPdf?: string | Media | null
 }
 
 interface FeaturedProjectsProps {
@@ -46,8 +49,39 @@ export function FeaturedProjects({ projects, id, title, description }: FeaturedP
         </div>
 
         {projects.length > 0 ? (
-          <ul className="grid list-none grid-cols-1 gap-x-7 gap-y-12 p-0 md:grid-cols-2 lg:grid-cols-3">
+          <ul className={`grid list-none grid-cols-1 gap-x-7 p-0 md:grid-cols-2 lg:grid-cols-3 ${id === 'writing' ? 'gap-y-4' : 'gap-y-12'}`}>
             {projects.map((project) => {
+              if (id === 'writing') {
+                const pdfUrl = typeof project.screenplayPdf === 'object' && project.screenplayPdf
+                  ? project.screenplayPdf.url
+                  : null
+                const href = pdfUrl && safeMediaUrl(pdfUrl) ? pdfUrl : project.youtubeUrl
+                const content = (
+                  <>
+                    <FileText aria-hidden="true" className="mt-1 h-6 w-6 shrink-0 text-[#B78A63]" />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-start justify-between gap-3">
+                        <h3 className="font-heading text-lg text-[#F5F3EF]">{project.title}</h3>
+                        {project.year != null && <span className="shrink-0 font-label text-sm text-[#A5A5A5]">{project.year}</span>}
+                      </div>
+                      <p className="mt-1 font-label text-xs uppercase tracking-wide text-[#A5A5A5]">{project.category || 'Writing'}</p>
+                      {project.synopsis && <p className="mt-3 font-body text-sm leading-relaxed text-[#A5A5A5]">{project.synopsis}</p>}
+                    </div>
+                  </>
+                )
+                const cardClass = 'flex h-full gap-4 rounded-lg border border-[#303030] bg-[#171717] p-5'
+
+                return (
+                  <li key={project.id}>
+                    {href ? (
+                      <a href={href} target="_blank" rel="noopener noreferrer" className={`${cardClass} transition-colors hover:border-[#B78A63] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B78A63]`}>
+                        {content}
+                      </a>
+                    ) : <div className={cardClass}>{content}</div>}
+                  </li>
+                )
+              }
+
               const thumbnail =
                 project.thumbnail && typeof project.thumbnail === 'object'
                   ? project.thumbnail.url || undefined

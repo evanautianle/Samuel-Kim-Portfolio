@@ -37,7 +37,7 @@ export function VideoEmbed({ url, title }: { url: string; title: string }) {
   )
 }
 
-function safeMediaUrl(value: string): boolean {
+export function safeMediaUrl(value: string): boolean {
   if (value.startsWith('/') && !value.startsWith('//') && !value.startsWith('/\\')) return true
   try {
     const url = new URL(value)

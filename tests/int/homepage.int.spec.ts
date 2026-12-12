@@ -121,4 +121,26 @@ describe('homepage content', () => {
     expect(screen.queryByText('Film 0')).toBeNull()
     expect(screen.queryByText('Old legacy film')).toBeNull()
   })
+
+  it('shows compact writing cards with PDF links instead of cover images', async () => {
+    find.mockImplementation(async ({ collection }) => ({
+      docs: collection === 'writing'
+        ? [
+            { id: '1', title: 'Screenplay', category: 'Script', year: 2024, synopsis: 'A story', thumbnail: { url: '/cover.jpg' }, screenplayPdf: { url: '/media/script.pdf' } },
+            { id: '2', title: 'No document', thumbnail: { url: '/unused.jpg' } },
+          ]
+        : collection === 'projects'
+          ? [{ id: '3', title: 'Legacy script', portfolioSections: ['writing'], screenplayPdf: { url: '/media/legacy.pdf' } }]
+          : [],
+    }))
+    render(await HomePage())
+    const writing = within(screen.getByRole('region', { name: 'Writing' }))
+    expect(writing.getByRole('link', { name: /screenplay/i }).getAttribute('href')).toBe('/media/script.pdf')
+    expect(writing.getByRole('link', { name: /legacy script/i }).getAttribute('href')).toBe('/media/legacy.pdf')
+    expect(writing.getByText('2024')).toBeTruthy()
+    expect(writing.getByText('A story')).toBeTruthy()
+    expect(writing.queryByRole('link', { name: /no document/i })).toBeNull()
+    expect(writing.queryAllByRole('img')).toHaveLength(0)
+    expect(writing.getAllByRole('listitem')[0].querySelector('svg')).toBeTruthy()
+  })
 })

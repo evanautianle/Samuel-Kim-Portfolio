@@ -20,6 +20,7 @@ function portfolioCollection(
   plural: string,
   description: string,
   extraFields: Field[],
+  options?: { hideThumbnail?: boolean },
 ): CollectionConfig {
   return {
     slug,
@@ -39,7 +40,13 @@ function portfolioCollection(
       { name: 'title', type: 'text', required: true },
       { name: 'category', type: 'text', label: 'Type or genre' },
       { name: 'synopsis', type: 'textarea', label: 'Short introduction' },
-      { name: 'thumbnail', type: 'upload', relationTo: 'media', label: 'Cover image' },
+      {
+        name: 'thumbnail',
+        type: 'upload',
+        relationTo: 'media',
+        label: 'Cover image',
+        admin: options?.hideThumbnail ? { hidden: true } : undefined,
+      },
       { name: 'year', type: 'number', label: 'Year released' },
       ...extraFields,
       {
@@ -69,6 +76,7 @@ export const Writing = portfolioCollection(
   'Writing',
   'Add screenplays, scripts, and other writing.',
   [{ name: 'screenplayPdf', type: 'upload', relationTo: 'media', label: 'Writing or screenplay PDF' }],
+  { hideThumbnail: true },
 )
 
 export const Stills = portfolioCollection(
