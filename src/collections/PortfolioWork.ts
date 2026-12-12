@@ -3,14 +3,6 @@ import { authenticated } from '@/access/authenticated'
 
 const filmFields: Field[] = [
   { name: 'youtubeUrl', type: 'text', label: 'YouTube URL' },
-  { name: 'runtime', type: 'number', label: 'Runtime (minutes)', min: 0 },
-  {
-    name: 'roles',
-    type: 'array',
-    fields: [{ name: 'role', type: 'text', required: true }],
-  },
-  { name: 'credits', type: 'textarea' },
-  { name: 'screenplayPdf', type: 'upload', relationTo: 'media', label: 'Screenplay PDF' },
 ]
 
 const gallery: Field = {
@@ -47,9 +39,8 @@ function portfolioCollection(
       { name: 'title', type: 'text', required: true },
       { name: 'category', type: 'text', label: 'Type or genre' },
       { name: 'synopsis', type: 'textarea', label: 'Short introduction' },
-      { name: 'description', type: 'richText' },
       { name: 'thumbnail', type: 'upload', relationTo: 'media', label: 'Cover image' },
-      { name: 'year', type: 'number' },
+      { name: 'year', type: 'number', label: 'Year released' },
       ...extraFields,
       {
         name: 'featured',
@@ -68,8 +59,8 @@ export const ShortFilms = portfolioCollection(
   'short-films',
   'Short Film',
   'Short Films',
-  'Add films, trailers, credits, and production photographs.',
-  [...filmFields, gallery],
+  'Add films with YouTube links.',
+  filmFields,
 )
 
 export const Writing = portfolioCollection(

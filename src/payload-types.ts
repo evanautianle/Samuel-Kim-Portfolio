@@ -347,7 +347,7 @@ export interface FolderInterface {
   createdAt: string;
 }
 /**
- * Add films, trailers, credits, and production photographs.
+ * Add films with YouTube links.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "short-films".
@@ -357,40 +357,9 @@ export interface ShortFilm {
   title: string;
   category?: string | null;
   synopsis?: string | null;
-  description?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
   thumbnail?: (string | null) | Media;
   year?: number | null;
   youtubeUrl?: string | null;
-  runtime?: number | null;
-  roles?:
-    | {
-        role: string;
-        id?: string | null;
-      }[]
-    | null;
-  credits?: string | null;
-  screenplayPdf?: (string | null) | Media;
-  gallery?:
-    | {
-        image: string | Media;
-        caption?: string | null;
-        id?: string | null;
-      }[]
-    | null;
   /**
    * Select this and Published to display the item on the homepage.
    */
@@ -410,21 +379,6 @@ export interface Writing {
   title: string;
   category?: string | null;
   synopsis?: string | null;
-  description?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
   thumbnail?: (string | null) | Media;
   year?: number | null;
   screenplayPdf?: (string | null) | Media;
@@ -447,21 +401,6 @@ export interface Still {
   title: string;
   category?: string | null;
   synopsis?: string | null;
-  description?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
   thumbnail?: (string | null) | Media;
   year?: number | null;
   gallery?:
@@ -1473,26 +1412,9 @@ export interface ShortFilmsSelect<T extends boolean = true> {
   title?: T;
   category?: T;
   synopsis?: T;
-  description?: T;
   thumbnail?: T;
   year?: T;
   youtubeUrl?: T;
-  runtime?: T;
-  roles?:
-    | T
-    | {
-        role?: T;
-        id?: T;
-      };
-  credits?: T;
-  screenplayPdf?: T;
-  gallery?:
-    | T
-    | {
-        image?: T;
-        caption?: T;
-        id?: T;
-      };
   featured?: T;
   published?: T;
   updatedAt?: T;
@@ -1506,7 +1428,6 @@ export interface WritingSelect<T extends boolean = true> {
   title?: T;
   category?: T;
   synopsis?: T;
-  description?: T;
   thumbnail?: T;
   year?: T;
   screenplayPdf?: T;
@@ -1523,7 +1444,6 @@ export interface StillsSelect<T extends boolean = true> {
   title?: T;
   category?: T;
   synopsis?: T;
-  description?: T;
   thumbnail?: T;
   year?: T;
   gallery?:
