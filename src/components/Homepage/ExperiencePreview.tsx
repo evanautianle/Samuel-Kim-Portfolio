@@ -14,7 +14,7 @@ export function ExperiencePreview({ entries }: ExperiencePreviewProps) {
     <section
       id="experience"
       aria-labelledby="experience-preview-title"
-      className="bg-[#151515] py-16 text-[#F5F3EF] sm:py-24"
+      className="border-t border-[#303030] bg-[#151515] py-16 text-[#F5F3EF] sm:py-24"
     >
       <Container size="md" className="max-w-[56rem]">
         <div className="mb-10 sm:mb-14">

@@ -14,7 +14,7 @@ export function Introduction({ settings }: IntroductionProps) {
     <section
       id="introduction"
       aria-labelledby="homepage-introduction-title"
-      className="border-b border-[#303030] bg-[#151515] py-16 text-[#F5F3EF] sm:py-24"
+      className="border-y border-[#303030] bg-[#151515] py-16 text-[#F5F3EF] sm:py-24"
     >
       <Container size="md" className="max-w-[56rem]">
         <div className="grid gap-8 sm:grid-cols-[minmax(0,0.65fr)_minmax(0,1.35fr)] sm:gap-14">

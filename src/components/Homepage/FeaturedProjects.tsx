@@ -37,7 +37,7 @@ export function FeaturedProjects({ projects, id, title, description }: FeaturedP
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className="bg-[#101010] py-16 text-[#F5F3EF] sm:py-24"
+      className={`${id === 'writing' ? 'bg-[#151515]' : 'bg-[#101010]'} ${id !== 'short-films' ? 'border-t border-[#303030]' : ''} py-16 text-[#F5F3EF] sm:py-24`}
     >
       {id === 'short-films' && <span id="work" />}
       <Container size="xl">

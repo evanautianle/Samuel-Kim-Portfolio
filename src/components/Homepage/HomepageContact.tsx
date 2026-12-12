@@ -10,7 +10,7 @@ export function HomepageContact({ settings }: HomepageContactProps) {
   const email = settings?.email?.trim()
 
   return (
-    <section id="contact" aria-label="Contact" className="bg-[#101010] px-5 py-16 text-[#F5F3EF] sm:px-8 sm:py-24">
+    <section id="contact" aria-label="Contact" className="border-t border-[#303030] bg-[#101010] px-5 py-16 text-[#F5F3EF] sm:px-8 sm:py-24">
       <Container size="lg">
         {email ? (
           <>
